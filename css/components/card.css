@@ -160,12 +160,13 @@
 
 .course-card__price {
   display: flex;
-  align-items: baseline;
-  gap: var(--space-1);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.125rem;
   margin: 0;
   color: var(--color-text-heading);
   font-weight: var(--weight-bold);
-  line-height: 1;
+  line-height: 1.05;
 }
 
 .course-card__price strong {

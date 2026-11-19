@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Página no encontrada · Cursos TCK</title>
+  <meta name="description" content="La página que buscas no existe en esta demo de Cursos TCK.">
+  <meta name="theme-color" content="#4f46e5">
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <!-- GTM: PEGAR SNIPPET DEL <head> AQUÍ -->
+  <script>
+    (function () {
+      try {
+        var segments = window.location.pathname.split("/").filter(Boolean);
+        var first = segments[0] || "";
+        var base = "/";
+        if (first && first.indexOf(".") === -1) base = "/" + first + "/";
+        var baseElement = document.createElement("base");
+        baseElement.setAttribute("href", base);
+        document.head.appendChild(baseElement);
+      } catch (error) {}
+    }());
+  </script>
+  <script>
+    try {
+      var storedTheme = localStorage.getItem('tck:theme');
+      if (storedTheme) document.documentElement.dataset.theme = JSON.parse(storedTheme);
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page-type="error_404" data-page-name="Página no encontrada" data-page-category="sistema">
+  <!-- GTM: PEGAR SNIPPET <noscript> AQUÍ -->
+
+  <div class="header-placeholder" aria-hidden="true"></div>
+
+  <main id="main" class="page-main">
+    <section class="error-page">
+      <div class="container">
+        <div class="error">
+          <span class="error__code" aria-hidden="true">404</span>
+          <span class="eyebrow">Te has salido del mapa</span>
+          <h1>Esta página no existe</h1>
+          <p>El enlace puede estar mal escrito o la página ha cambiado de sitio. Vuelve al catálogo y sigue explorando.</p>
+          <div class="error__actions">
+            <a class="btn btn--primary btn--lg" href="index.html" data-track="cta_click" data-track-cta-text="Volver al inicio" data-track-cta-location="error_404" data-track-cta-type="primary">Volver al inicio</a>
+            <a class="btn btn--tertiary btn--lg" href="cursos.html" data-track="cta_click" data-track-cta-text="Ver catálogo" data-track-cta-location="error_404" data-track-cta-type="secondary">Ver catálogo</a>
+          </div>
+          <p class="error__links">¿Buscabas información de un curso? <a href="solicitar-informacion.html">Escríbenos</a>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

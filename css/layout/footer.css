@@ -57,10 +57,24 @@
 }
 
 .footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
   color: var(--color-text-body);
   font-size: var(--text-base);
   font-weight: var(--weight-regular);
   text-decoration: none;
+}
+
+.footer__external-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.footer__external-icon svg {
+  display: inline-block;
+  width: 0.75rem;
+  height: 0.75rem;
 }
 
 .footer__link:hover {

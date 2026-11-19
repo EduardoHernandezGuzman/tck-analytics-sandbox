@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Catálogo de cursos · Cursos TCK</title>
+  <meta name="description" content="Explora y filtra los cursos ficticios de Cursos TCK por área, modalidad, nivel y precio.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <!-- GTM: PEGAR SNIPPET DEL <head> AQUÍ -->
+  <script>
+    try {
+      var storedTheme = localStorage.getItem('tck:theme');
+      if (storedTheme) document.documentElement.dataset.theme = JSON.parse(storedTheme);
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page-type="category" data-page-name="Catálogo de cursos" data-page-category="ecommerce">
+  <!-- GTM: PEGAR SNIPPET <noscript> AQUÍ -->
+
+  <div class="header-placeholder" aria-hidden="true"></div>
+
+  <main id="main" class="page-main">
+    <section class="page-hero page-hero--compact">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Migas de pan">
+          <a href="index.html">Inicio</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Cursos</span>
+        </nav>
+        <span class="eyebrow">Catálogo completo</span>
+        <h1>Encuentra tu próximo curso</h1>
+        <p class="lead">Filtra por área, modalidad, nivel y precio. Cada búsqueda y cada filtro se registra en el dataLayer para que puedas practicar con eventos reales.</p>
+      </div>
+    </section>
+
+    <section class="catalog-page" aria-label="Resultados del catálogo">
+      <div class="container">
+        <div class="catalog-toolbar">
+          <form id="catalog-search" class="catalog-search" role="search">
+            <label class="visually-hidden" for="catalog-query">Buscar cursos</label>
+            <div class="input-wrap">
+              <span class="input-wrap__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </span>
+              <input class="input" id="catalog-query" name="query" type="search" placeholder="Buscar por curso, área o mentor…" autocomplete="off" spellcheck="false">
+            </div>
+            <button class="btn btn--primary" type="submit">Buscar</button>
+          </form>
+
+          <button class="btn btn--tertiary filter-toggle" id="filter-toggle" type="button" aria-expanded="false" aria-controls="catalog-filters">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+            Filtrar
+          </button>
+
+          <div class="catalog-sort">
+            <label for="catalog-sort">Ordenar por</label>
+            <select class="select" id="catalog-sort" aria-label="Ordenar por">
+              <option value="featured">Destacados primero</option>
+              <option value="price-asc">Precio: menor a mayor</option>
+              <option value="price-desc">Precio: mayor a menor</option>
+              <option value="rating">Mejor valorados</option>
+              <option value="duration-asc">Duración: menor a mayor</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid--sidebar">
+          <aside class="filters" id="catalog-filters" aria-label="Filtros del catálogo">
+            <div class="filters__head">
+              <h2 class="filters__title">Filtros</h2>
+              <button class="filters__clear" id="clear-filters" type="button">Limpiar todo</button>
+            </div>
+
+            <div class="filters__group">
+              <h3 class="filters__group-title">Área</h3>
+              <div class="filter-options" id="filter-areas"></div>
+            </div>
+
+            <div class="filters__group">
+              <h3 class="filters__group-title">Modalidad</h3>
+              <div class="filter-options" id="filter-modalities"></div>
+            </div>
+
+            <div class="filters__group">
+              <h3 class="filters__group-title">Nivel</h3>
+              <div class="filter-options" id="filter-levels"></div>
+            </div>
+
+            <div class="filters__group">
+              <h3 class="filters__group-title">Precio</h3>
+              <div class="filter-options" id="filter-prices"></div>
+            </div>
+          </aside>
+
+          <div class="catalog-results">
+            <div class="catalog-results__header">
+              <p class="results-count" id="results-count" aria-live="polite">Cargando cursos…</p>
+            </div>
+            <div class="active-filters" id="active-filters"></div>
+
+            <div class="catalog-loading" id="catalog-loading" aria-hidden="true">
+              <div class="catalog-loading__card">
+                <div class="skeleton skeleton--cover"></div>
+                <div class="catalog-loading__body">
+                  <div class="skeleton skeleton--text" skeleton--w-40></div>
+                  <div class="skeleton skeleton--text-lg" skeleton--w-85></div>
+                  <div class="skeleton skeleton--text" skeleton--w-70></div>
+                  <div class="skeleton skeleton--text" skeleton--w-55></div>
+                </div>
+              </div>
+              <div class="catalog-loading__card">
+                <div class="skeleton skeleton--cover"></div>
+                <div class="catalog-loading__body">
+                  <div class="skeleton skeleton--text" skeleton--w-40></div>
+                  <div class="skeleton skeleton--text-lg" skeleton--w-80></div>
+                  <div class="skeleton skeleton--text" skeleton--w-65></div>
+                  <div class="skeleton skeleton--text" skeleton--w-50></div>
+                </div>
+              </div>
+              <div class="catalog-loading__card">
+                <div class="skeleton skeleton--cover"></div>
+                <div class="catalog-loading__body">
+                  <div class="skeleton skeleton--text" skeleton--w-40></div>
+                  <div class="skeleton skeleton--text-lg" skeleton--w-75></div>
+                  <div class="skeleton skeleton--text" skeleton--w-60></div>
+                  <div class="skeleton skeleton--text" skeleton--w-45></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid grid--courses" id="catalog-grid" aria-live="polite"></div>
+
+            <div class="empty-state" id="catalog-empty" hidden>
+              <span class="icon-shape" aria-hidden="true">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </span>
+              <h2 class="empty-state__title">No encontramos cursos con esos filtros</h2>
+              <p class="empty-state__text">Prueba a quitar algún filtro o busca otra palabra. También puedes volver a empezar.</p>
+              <div class="empty-state__actions">
+                <button class="btn btn--primary" id="empty-reset" type="button">Limpiar filtros</button>
+                <a class="btn btn--tertiary" href="solicitar-informacion.html" data-track="cta_click" data-track-cta-text="Solicitar información" data-track-cta-location="catalog_empty" data-track-cta-type="secondary">Solicitar información</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/catalog.js"></script>
+</body>
+</html>

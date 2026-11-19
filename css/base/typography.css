@@ -181,3 +181,10 @@ pre {
 .prose > * + * {
   margin-top: var(--space-4);
 }
+
+code,
+kbd,
+samp {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}

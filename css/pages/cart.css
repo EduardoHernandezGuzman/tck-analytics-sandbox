@@ -293,3 +293,8 @@
 .cart-clear:hover {
   color: var(--color-danger-strong);
 }
+
+.cart-item__media {
+  aspect-ratio: 16 / 10;
+  align-self: start;
+}

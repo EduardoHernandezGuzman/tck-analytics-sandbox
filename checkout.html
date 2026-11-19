@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Checkout · Cursos TCK</title>
+  <meta name="description" content="Completa la matrícula ficticia en tres pasos: datos, pago simulado y confirmación.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <!-- GTM: PEGAR SNIPPET DEL <head> AQUÍ -->
+  <script>
+    try {
+      var storedTheme = localStorage.getItem('tck:theme');
+      if (storedTheme) document.documentElement.dataset.theme = JSON.parse(storedTheme);
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page-type="checkout" data-page-name="Checkout" data-page-category="ecommerce">
+  <!-- GTM: PEGAR SNIPPET <noscript> AQUÍ -->
+
+  <div class="header-placeholder" aria-hidden="true"></div>
+
+  <main id="main" class="page-main">
+    <section class="checkout-page">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Migas de pan">
+          <a href="index.html">Inicio</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <a href="carrito.html">Carrito</a>
+          <span class="breadcrumbs__sep" aria-hidden="true">/</span>
+          <span aria-current="page">Checkout</span>
+        </nav>
+
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Matriculación</span>
+            <h1>Finaliza tu matrícula</h1>
+            <p class="section-subtitle">Tres pasos, pago simulado y ninguna transacción real. Todo queda en tu navegador.</p>
+          </div>
+        </div>
+
+        <div class="empty-state checkout-empty" id="checkout-empty" hidden>
+          <span class="icon-shape" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+          </span>
+          <h2 class="empty-state__title">No hay nada que matricular</h2>
+          <p class="empty-state__text">Tu carrito está vacío. Añade un curso y vuelve cuando quieras.</p>
+          <div class="empty-state__actions">
+            <a class="btn btn--primary" href="cursos.html" data-track="cta_click" data-track-cta-text="Explorar cursos" data-track-cta-location="checkout_empty" data-track-cta-type="primary">Explorar cursos</a>
+            <a class="btn btn--tertiary" href="carrito.html" data-track="cta_click" data-track-cta-text="Volver al carrito" data-track-cta-location="checkout_empty" data-track-cta-type="secondary">Volver al carrito</a>
+          </div>
+        </div>
+
+        <div id="checkout-shell" hidden>
+          <div class="checkout-login" id="checkout-login-note" hidden>
+            <span>¿Ya tienes cuenta? <a href="login.html?next=checkout.html">Inicia sesión</a> para rellenar tus datos automáticamente.</span>
+            <span class="text-small text-muted">También puedes continuar como invitado.</span>
+          </div>
+
+          <ol class="stepper" id="checkout-stepper" aria-label="Pasos del checkout">
+            <li class="stepper__item" data-step="1" data-state="current">
+              <span class="stepper__marker" aria-hidden="true">1</span>
+              <span class="stepper__label">Datos</span>
+            </li>
+            <li class="stepper__line" aria-hidden="true"></li>
+            <li class="stepper__item" data-step="2">
+              <span class="stepper__marker" aria-hidden="true">2</span>
+              <span class="stepper__label">Pago</span>
+            </li>
+            <li class="stepper__line" aria-hidden="true"></li>
+            <li class="stepper__item" data-step="3">
+              <span class="stepper__marker" aria-hidden="true">3</span>
+              <span class="stepper__label">Confirmación</span>
+            </li>
+          </ol>
+
+          <div class="checkout-layout">
+            <div class="checkout-card">
+              <form class="checkout-panel" id="checkout-data-form" data-step-panel="1" novalidate>
+                <h2>Tus datos</h2>
+                <p class="checkout-panel__lead">Usaremos estos datos para la matrícula ficticia y para el evento de compra.</p>
+
+                <div class="form__grid form__grid--2">
+                  <div class="field">
+                    <label class="field__label" for="checkout-first-name">Nombre <span class="field__required" aria-hidden="true">*</span></label>
+                    <input class="input" id="checkout-first-name" name="firstName" type="text" autocomplete="given-name" required>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="checkout-last-name">Apellidos <span class="field__required" aria-hidden="true">*</span></label>
+                    <input class="input" id="checkout-last-name" name="lastName" type="text" autocomplete="family-name" required>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="checkout-email">Email <span class="field__required" aria-hidden="true">*</span></label>
+                    <input class="input" id="checkout-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="checkout-phone">Teléfono <span class="field__required" aria-hidden="true">*</span></label>
+                    <input class="input" id="checkout-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-validate="phone" required>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="checkout-country">País <span class="field__required" aria-hidden="true">*</span></label>
+                    <select class="select" id="checkout-country" name="country" autocomplete="country-name" required>
+                      <option value="">Selecciona tu país</option>
+                      <option value="ES">España</option>
+                      <option value="MX">México</option>
+                      <option value="CO">Colombia</option>
+                      <option value="AR">Argentina</option>
+                      <option value="CL">Chile</option>
+                      <option value="PE">Perú</option>
+                      <option value="US">Estados Unidos</option>
+                      <option value="OT">Otro</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="checkout-city">Ciudad <span class="field__required" aria-hidden="true">*</span></label>
+                    <input class="input" id="checkout-city" name="city" type="text" autocomplete="address-level2" required>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="checkout-postal">Código postal <span class="text-small text-muted">(opcional)</span></label>
+                    <input class="input" id="checkout-postal" name="postalCode" type="text" autocomplete="postal-code" data-validate="postal">
+                  </div>
+                </div>
+
+                <div class="choice">
+                  <input class="choice__input" id="checkout-terms" name="terms" type="checkbox" required data-error-required="Debes aceptar las condiciones de la matrícula ficticia.">
+                  <label class="choice__label" for="checkout-terms">Acepto las condiciones de la matrícula y la política de privacidad ficticias. <span class="field__required" aria-hidden="true">*</span></label>
+                </div>
+
+                <div class="checkout-actions">
+                  <a class="checkout-actions__back" href="carrito.html">Volver al carrito</a>
+                  <button class="btn btn--primary btn--lg" id="checkout-to-payment" type="submit">Continuar al pago</button>
+                </div>
+              </form>
+
+              <form class="checkout-panel" id="checkout-payment-form" data-step-panel="2" novalidate hidden>
+                <h2>Método de pago</h2>
+                <p class="checkout-panel__lead">Elige un método. No se procesa ningún cargo real; los datos de tarjeta no se guardan.</p>
+
+                <div class="payment-methods">
+                  <label class="payment-method" for="pay-card">
+                    <input id="pay-card" name="paymentMethod" type="radio" value="card" checked>
+                    <span class="payment-method__icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+                    </span>
+                    <span class="payment-method__body">
+                      <span class="payment-method__name">Tarjeta de crédito</span>
+                      <span class="payment-method__hint">Simulada · sin cargos</span>
+                    </span>
+                  </label>
+
+                  <label class="payment-method" for="pay-transfer">
+                    <input id="pay-transfer" name="paymentMethod" type="radio" value="transfer">
+                    <span class="payment-method__icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M3 10h18"/><path d="m5 6 7-3 7 3"/><line x1="4" y1="10" x2="4" y2="21"/><line x1="20" y1="10" x2="20" y2="21"/><line x1="8" y1="14" x2="8" y2="17"/><line x1="12" y1="14" x2="12" y2="17"/><line x1="16" y1="14" x2="16" y2="17"/></svg>
+                    </span>
+                    <span class="payment-method__body">
+                      <span class="payment-method__name">Transferencia bancaria</span>
+                      <span class="payment-method__hint">Instrucciones ficticias por email</span>
+                    </span>
+                  </label>
+
+                  <label class="payment-method" for="pay-paypal">
+                    <input id="pay-paypal" name="paymentMethod" type="radio" value="paypal">
+                    <span class="payment-method__icon" aria-hidden="true">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+                    </span>
+                    <span class="payment-method__body">
+                      <span class="payment-method__name">PayPal (ficticio)</span>
+                      <span class="payment-method__hint">Redirección simulada</span>
+                    </span>
+                  </label>
+                </div>
+
+                <div class="card-fields" id="card-fields">
+                  <div class="field field--full">
+                    <label class="field__label" for="card-holder">Titular de la tarjeta <span class="field__required" aria-hidden="true">*</span></label>
+                    <input class="input" id="card-holder" name="cardHolder" type="text" autocomplete="cc-name" required>
+                  </div>
+                  <div class="field field--full">
+                    <label class="field__label" for="card-number">Número de tarjeta <span class="field__required" aria-hidden="true">*</span></label>
+                    <input class="input" id="card-number" name="cardNumber" type="text" autocomplete="cc-number" inputmode="numeric" data-validate="card" aria-describedby="card-number-hint" placeholder="4242 4242 4242 4242" required>
+                    <span class="field__hint" id="card-number-hint">Usa cualquier secuencia de 13 a 19 dígitos.</span>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="card-expiry">Caducidad <span class="field__required" aria-hidden="true">*</span></label>
+                    <input class="input" id="card-expiry" name="cardExpiry" type="text" autocomplete="cc-exp" inputmode="numeric" data-validate="expiry" placeholder="MM/AA" required>
+                  </div>
+                  <div class="field">
+                    <label class="field__label" for="card-cvc">CVC <span class="field__required" aria-hidden="true">*</span></label>
+                    <input class="input" id="card-cvc" name="cardCvc" type="text" autocomplete="cc-csc" inputmode="numeric" data-validate="cvc" placeholder="123" required>
+                  </div>
+                </div>
+
+                <div class="form-note">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                  <span>Entorno de demostración. No introduzcas datos de pago reales.</span>
+                </div>
+
+                <div class="checkout-actions">
+                  <button class="checkout-actions__back" id="checkout-back-data" type="button">Volver a datos</button>
+                  <button class="btn btn--primary btn--lg" id="checkout-to-review" type="submit">Revisar pedido</button>
+                </div>
+              </form>
+
+              <div class="checkout-panel" id="checkout-review" data-step-panel="3" hidden>
+                <h2>Revisa y confirma</h2>
+                <p class="checkout-panel__lead">Comprueba los datos antes de simular la matrícula. Después iremos a la página de gracias.</p>
+
+                <div class="checkout-review">
+                  <div class="review-block">
+                    <div class="review-block__head">
+                      <h3 class="review-block__title">Datos de la matrícula</h3>
+                      <button class="review-block__edit" id="checkout-edit-data" type="button">Editar</button>
+                    </div>
+                    <div class="review-list" id="review-data"></div>
+                  </div>
+
+                  <div class="review-block">
+                    <div class="review-block__head">
+                      <h3 class="review-block__title">Método de pago</h3>
+                      <button class="review-block__edit" id="checkout-edit-payment" type="button">Editar</button>
+                    </div>
+                    <div class="review-list" id="review-payment"></div>
+                  </div>
+                </div>
+
+                <div class="checkout-actions">
+                  <button class="checkout-actions__back" id="checkout-back-payment" type="button">Volver al pago</button>
+                  <button class="btn btn--primary btn--lg" id="checkout-pay" type="button">Pagar y matricularme</button>
+                </div>
+
+                <p class="text-small text-muted">Al confirmar se publicará el evento <code>purchase</code> en la página de gracias. En esta demo no se cobra nada.</p>
+              </div>
+
+              <div class="checkout-panel checkout-loading" id="checkout-loading" hidden>
+                <span class="spinner" aria-hidden="true"></span>
+                <h2>Procesando matrícula…</h2>
+                <p>Estamos preparando un pedido ficticio. Esto tarda menos que un café.</p>
+              </div>
+            </div>
+
+            <aside class="checkout-summary" id="checkout-summary" hidden aria-labelledby="checkout-summary-title">
+              <h2 id="checkout-summary-title">Tu pedido</h2>
+              <div class="checkout-summary__items" id="checkout-items"></div>
+              <div class="checkout-summary__rows">
+                <div class="summary-row">
+                  <span>Subtotal <span id="checkout-count"></span></span>
+                  <span id="checkout-subtotal">0,00 €</span>
+                </div>
+                <div class="summary-row summary-row--discount" id="checkout-discount-row" hidden>
+                  <span>Descuento <span id="checkout-coupon"></span></span>
+                  <span id="checkout-discount">0,00 €</span>
+                </div>
+                <div class="summary-row summary-row--total">
+                  <span>Total</span>
+                  <strong id="checkout-total">0,00 €</strong>
+                </div>
+              </div>
+              <p class="checkout-summary__secure">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                Pago simulado. No se envían datos a ningún servidor.
+              </p>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/checkout.js"></script>
+</body>
+</html>

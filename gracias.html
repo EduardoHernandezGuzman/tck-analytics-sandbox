@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Gracias · Cursos TCK</title>
+  <meta name="description" content="Confirmación de lead, registro o compra ficticia en Cursos TCK.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <!-- GTM: PEGAR SNIPPET DEL <head> AQUÍ -->
+  <script>
+    try {
+      var storedTheme = localStorage.getItem('tck:theme');
+      if (storedTheme) document.documentElement.dataset.theme = JSON.parse(storedTheme);
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page-type="thank_you" data-page-name="Gracias" data-page-category="conversion">
+  <!-- GTM: PEGAR SNIPPET <noscript> AQUÍ -->
+
+  <div class="header-placeholder" aria-hidden="true"></div>
+
+  <main id="main" class="page-main">
+    <section class="thanks-page">
+      <div class="container">
+        <div id="thanks-root" class="thanks" aria-live="polite">
+          <p class="loading-state">
+            <span class="spinner" aria-hidden="true"></span>
+            Preparando tu confirmación…
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/thankYou.js"></script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Detalle de curso · Cursos TCK</title>
+  <meta name="description" content="Consulta el temario, el precio y las próximas convocatorias de los cursos ficticios de Cursos TCK.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <!-- GTM: PEGAR SNIPPET DEL <head> AQUÍ -->
+  <script>
+    try {
+      var storedTheme = localStorage.getItem('tck:theme');
+      if (storedTheme) document.documentElement.dataset.theme = JSON.parse(storedTheme);
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page-type="product" data-page-name="Detalle de curso" data-page-category="ecommerce">
+  <!-- GTM: PEGAR SNIPPET <noscript> AQUÍ -->
+
+  <div class="header-placeholder" aria-hidden="true"></div>
+
+  <main id="main" class="page-main">
+    <div class="container">
+      <nav id="course-breadcrumbs" class="breadcrumbs" aria-label="Migas de pan"></nav>
+    </div>
+
+    <div id="course-root">
+      <div class="container" aria-hidden="true">
+        <div class="course-skeleton">
+          <div class="course-skeleton__grid">
+            <div class="course-skeleton__box">
+              <div class="skeleton skeleton--cover"></div>
+              <div class="course-skeleton__box">
+                <div class="skeleton skeleton--text skeleton--w-40"></div>
+                <div class="skeleton skeleton--text-lg skeleton--w-85"></div>
+                <div class="skeleton skeleton--text skeleton--w-100"></div>
+                <div class="skeleton skeleton--text skeleton--w-70"></div>
+              </div>
+            </div>
+            <div class="course-skeleton__box">
+              <div class="skeleton skeleton--text-lg skeleton--w-50"></div>
+              <div class="skeleton skeleton--text skeleton--w-100"></div>
+              <div class="skeleton skeleton--button"></div>
+              <div class="skeleton skeleton--button"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="course-related" id="course-related" hidden aria-labelledby="related-title">
+      <div class="container">
+        <div class="section__head">
+          <div>
+            <span class="eyebrow">Sigue explorando</span>
+            <h2 id="related-title" class="section-title">También te puede interesar</h2>
+          </div>
+          <a class="link-arrow" href="cursos.html" data-track="cta_click" data-track-cta-text="Ver todo el catálogo" data-track-cta-location="course_related" data-track-cta-type="link">Ver todo el catálogo</a>
+        </div>
+        <div id="related-courses" class="grid grid--courses"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/course.js"></script>
+</body>
+</html>

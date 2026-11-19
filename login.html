@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Iniciar sesión · Cursos TCK</title>
+  <meta name="description" content="Inicia sesión en la demo de Cursos TCK con credenciales ficticias.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <!-- GTM: PEGAR SNIPPET DEL <head> AQUÍ -->
+  <script>
+    try {
+      var storedTheme = localStorage.getItem('tck:theme');
+      if (storedTheme) document.documentElement.dataset.theme = JSON.parse(storedTheme);
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page-type="login" data-page-name="Iniciar sesión" data-page-category="cuenta">
+  <!-- GTM: PEGAR SNIPPET <noscript> AQUÍ -->
+
+  <div class="header-placeholder" aria-hidden="true"></div>
+
+  <main id="main" class="page-main">
+    <section class="auth-shell">
+      <div class="container">
+        <div class="auth-card">
+          <span class="eyebrow">Bienvenido de nuevo</span>
+          <h1>Inicia sesión</h1>
+          <p class="auth-card__lead">Accede a tu cuenta de demostración. No hay autenticación real ni contraseñas almacenadas.</p>
+
+          <div id="session-panel" hidden></div>
+
+          <div class="demo-credentials">
+            <strong>Credenciales de práctica.</strong> Cualquier email válido y una contraseña de 6 caracteres o más funcionan en esta demo.
+          </div>
+
+          <form id="login-form" class="form" novalidate>
+            <div class="field">
+              <label class="field__label" for="login-email">Email <span class="field__required" aria-hidden="true">*</span></label>
+              <input class="input" id="login-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+            </div>
+            <div class="field">
+              <label class="field__label" for="login-password">Contraseña <span class="field__required" aria-hidden="true">*</span></label>
+              <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" aria-describedby="login-password-hint" minlength="6" required>
+              <span class="field__hint" id="login-password-hint">Mínimo 6 caracteres.</span>
+            </div>
+
+            <button class="btn btn--primary btn--lg btn--block" type="submit">Entrar</button>
+          </form>
+
+          <p class="auth-alt">¿No tienes cuenta? <a href="registro.html">Crea una en un minuto</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/login.js"></script>
+</body>
+</html>

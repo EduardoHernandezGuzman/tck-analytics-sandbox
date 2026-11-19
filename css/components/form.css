@@ -321,3 +321,11 @@
   flex-shrink: 0;
   color: var(--color-text-brand);
 }
+
+@media (max-width: 767px) {
+  .input,
+  .select,
+  .textarea {
+    font-size: 1rem;
+  }
+}

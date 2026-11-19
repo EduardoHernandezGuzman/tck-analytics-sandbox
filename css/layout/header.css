@@ -2,6 +2,10 @@
    Header sticky, navegación y menú móvil
    ========================================================================== */
 
+.header-placeholder {
+  height: calc(var(--header-height) + 1px);
+}
+
 .site-header {
   position: sticky;
   top: 0;
@@ -174,8 +178,50 @@
   display: inline-flex;
 }
 
+.header__menu-btn .menu-icon--close {
+  display: none;
+}
+
+.header__menu-btn[aria-expanded="true"] .menu-icon--open {
+  display: none;
+}
+
+.header__menu-btn[aria-expanded="true"] .menu-icon--close {
+  display: inline-flex;
+}
+
+.theme-toggle__icon {
+  display: inline-flex;
+}
+
+.theme-toggle__icon--moon {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__icon--sun {
+  display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle__icon--moon {
+  display: inline-flex;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .theme-toggle__icon--sun {
+    display: none;
+  }
+
+  :root:not([data-theme="light"]) .theme-toggle__icon--moon {
+    display: inline-flex;
+  }
+}
+
 .nav-open {
   overflow: hidden;
+}
+
+.header__nav-mobile {
+  display: none;
 }
 
 @media (max-width: 899px) {
@@ -211,6 +257,10 @@
   .header__account {
     display: none;
   }
+
+  .header__nav-mobile {
+    display: flex;
+  }
 }
 
 @media (min-width: 900px) {
@@ -224,5 +274,20 @@
 
   .header__nav-divider {
     display: none;
+  }
+}
+
+@media (max-width: 359px) {
+  .brand__name {
+    display: none;
+  }
+
+  .header__icon-btn {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .header__actions {
+    gap: 0;
   }
 }

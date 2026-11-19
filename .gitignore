@@ -10,6 +10,7 @@ Thumbs.db
 # Dependencias y artefactos (el sitio no tiene build)
 node_modules/
 dist/
+_site/
 coverage/
 *.log
 

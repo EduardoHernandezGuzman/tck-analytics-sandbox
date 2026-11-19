@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Crear cuenta · Cursos TCK</title>
+  <meta name="description" content="Crea una cuenta ficticia en Cursos TCK para practicar el flujo de registro.">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <!-- GTM: PEGAR SNIPPET DEL <head> AQUÍ -->
+  <script>
+    try {
+      var storedTheme = localStorage.getItem('tck:theme');
+      if (storedTheme) document.documentElement.dataset.theme = JSON.parse(storedTheme);
+    } catch (error) {}
+  </script>
+  <link rel="stylesheet" href="css/main.css">
+</head>
+<body data-page-type="signup" data-page-name="Crear cuenta" data-page-category="cuenta">
+  <!-- GTM: PEGAR SNIPPET <noscript> AQUÍ -->
+
+  <div class="header-placeholder" aria-hidden="true"></div>
+
+  <main id="main" class="page-main">
+    <section class="auth-shell">
+      <div class="container">
+        <div class="auth-card">
+          <span class="eyebrow">Tu cuenta de práctica</span>
+          <h1>Crea tu cuenta</h1>
+          <p class="auth-card__lead">Regístrate para guardar tu progreso y agilizar el checkout. No se enviará ningún email real.</p>
+
+          <div class="demo-credentials">
+            <strong>Entorno de demostración.</strong> Usa datos inventados. La contraseña no se almacena y cualquier valor de 6 caracteres o más es válido.
+          </div>
+
+          <form id="signup-form" class="form" novalidate>
+            <div class="form__grid form__grid--2">
+              <div class="field">
+                <label class="field__label" for="signup-first-name">Nombre <span class="field__required" aria-hidden="true">*</span></label>
+                <input class="input" id="signup-first-name" name="firstName" type="text" autocomplete="given-name" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="signup-last-name">Apellidos <span class="field__required" aria-hidden="true">*</span></label>
+                <input class="input" id="signup-last-name" name="lastName" type="text" autocomplete="family-name" required>
+              </div>
+              <div class="field field--full">
+                <label class="field__label" for="signup-email">Email <span class="field__required" aria-hidden="true">*</span></label>
+                <input class="input" id="signup-email" name="email" type="email" autocomplete="email" inputmode="email" required>
+              </div>
+              <div class="field">
+                <label class="field__label" for="signup-phone">Teléfono <span class="text-small text-muted">(opcional)</span></label>
+                <input class="input" id="signup-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" data-validate="phone">
+              </div>
+              <div class="field">
+                <label class="field__label" for="signup-password">Contraseña <span class="field__required" aria-hidden="true">*</span></label>
+                <input class="input" id="signup-password" name="password" type="password" autocomplete="new-password" aria-describedby="signup-password-hint" minlength="6" required>
+                <span class="field__hint" id="signup-password-hint">Mínimo 6 caracteres. Solo se usa en esta demo.</span>
+              </div>
+            </div>
+
+            <div class="form__section">
+              <div class="choice">
+                <input class="choice__input" id="signup-privacy" name="privacy" type="checkbox" required data-error-required="Debes aceptar la política de privacidad ficticia.">
+                <label class="choice__label" for="signup-privacy">Acepto la política de privacidad ficticia de esta demostración. <span class="field__required" aria-hidden="true">*</span></label>
+              </div>
+              <div class="choice">
+                <input class="choice__input" id="signup-marketing" name="marketing" type="checkbox">
+                <label class="choice__label" for="signup-marketing">Quiero recibir comunicaciones comerciales sobre cursos.</label>
+              </div>
+            </div>
+
+            <button class="btn btn--primary btn--lg btn--block" type="submit">Crear cuenta</button>
+          </form>
+
+          <p class="auth-alt">¿Ya tienes cuenta? <a href="login.html">Inicia sesión</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+  <script type="module" src="js/pages/signup.js"></script>
+</body>
+</html>
