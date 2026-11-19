@@ -1,0 +1,323 @@
+/* ==========================================================================
+   Formularios
+   ========================================================================== */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.form__grid {
+  display: grid;
+  gap: var(--space-4);
+}
+
+@media (min-width: 640px) {
+  .form__grid--2 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form__grid--2 .field--full {
+    grid-column: 1 / -1;
+  }
+}
+
+.form__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.form__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.form__actions--between {
+  justify-content: space-between;
+}
+
+.form-card {
+  padding: var(--space-5);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-base);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-xs);
+}
+
+@media (min-width: 768px) {
+  .form-card {
+    padding: var(--space-6);
+  }
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
+.field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  color: var(--color-text-heading);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+  line-height: 1.3;
+}
+
+.field__required {
+  color: var(--color-danger);
+}
+
+.field__hint {
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.field__error {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-1);
+  color: var(--color-danger-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+  line-height: var(--leading-normal);
+}
+
+.field__error svg {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin-top: 0.1rem;
+  flex-shrink: 0;
+}
+
+.field__success {
+  color: var(--color-success-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-medium);
+}
+
+.input,
+.select,
+.textarea {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.625rem;
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-base);
+  background: var(--color-bg-subtle);
+  box-shadow: var(--shadow-2xs);
+  color: var(--color-text-heading);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  transition:
+    border-color var(--transition-fast) ease,
+    box-shadow var(--transition-fast) ease,
+    background-color var(--transition-fast) ease;
+}
+
+.textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+
+.select {
+  padding-right: 2rem;
+  cursor: pointer;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: var(--color-text-subtle);
+  opacity: 1;
+}
+
+.input:hover,
+.select:hover,
+.textarea:hover {
+  border-color: var(--color-border-strong);
+}
+
+.input:focus,
+.select:focus,
+.textarea:focus {
+  outline: none;
+  border-color: var(--color-border-brand);
+  box-shadow: 0 0 0 1px var(--palette-brand);
+}
+
+.input:disabled,
+.select:disabled,
+.textarea:disabled {
+  border-color: var(--color-border-default);
+  background: var(--color-bg-disabled);
+  color: var(--color-text-disabled);
+  cursor: not-allowed;
+}
+
+.field--error .input,
+.field--error .select,
+.field--error .textarea {
+  border-color: var(--color-border-danger);
+}
+
+.field--error .input:focus,
+.field--error .select:focus,
+.field--error .textarea:focus {
+  box-shadow: 0 0 0 1px var(--color-danger);
+}
+
+.field--success .input,
+.field--success .select,
+.field--success .textarea {
+  border-color: var(--color-border-success);
+}
+
+.input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-wrap__icon {
+  position: absolute;
+  left: 0.625rem;
+  display: inline-flex;
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.input-wrap__icon svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.input-wrap .input {
+  padding-left: 2rem;
+}
+
+/* --- Checkboxes, radios y toggles --------------------------------------- */
+
+.choice {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.choice__input {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.2rem;
+  flex-shrink: 0;
+  accent-color: var(--palette-brand);
+  cursor: pointer;
+}
+
+.choice__label {
+  color: var(--color-text-body);
+  font-size: var(--text-base);
+  line-height: var(--leading-normal);
+  cursor: pointer;
+}
+
+.choice__label a {
+  font-weight: var(--weight-medium);
+}
+
+.choice--card {
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-base);
+  background: var(--color-bg-subtle);
+  cursor: pointer;
+  transition:
+    border-color var(--transition-fast) ease,
+    background-color var(--transition-fast) ease;
+}
+
+.choice--card:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-bg-muted);
+}
+
+.choice--card:has(.choice__input:checked) {
+  border-color: var(--color-border-brand);
+  background: var(--palette-brand-soft);
+  box-shadow: 0 0 0 1px var(--palette-brand);
+}
+
+.choice--card .choice__label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  color: var(--color-text-heading);
+  font-weight: var(--weight-medium);
+}
+
+.choice--card .choice__hint {
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+}
+
+.field-error-summary {
+  padding: var(--space-3);
+  border: 1px solid var(--palette-border-danger-subtle);
+  border-radius: var(--radius-base);
+  background: var(--color-danger-soft);
+  color: var(--color-danger-strong);
+  font-size: var(--text-base);
+  font-weight: var(--weight-medium);
+}
+
+.field-error-summary ul {
+  margin-top: var(--space-2);
+  padding-left: var(--space-4);
+  list-style: disc;
+}
+
+.field-error-summary li {
+  margin-top: var(--space-1);
+}
+
+/* --- Input group (cupón) ------------------------------------------------ */
+
+.input-group {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.input-group .input {
+  flex: 1;
+  min-width: 0;
+  text-transform: uppercase;
+}
+
+.form-note {
+  display: flex;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px solid var(--color-border-default);
+  border-radius: var(--radius-base);
+  background: var(--color-bg-subtle);
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+  line-height: var(--leading-normal);
+}
+
+.form-note svg {
+  width: 1rem;
+  height: 1rem;
+  margin-top: 0.05rem;
+  flex-shrink: 0;
+  color: var(--color-text-brand);
+}

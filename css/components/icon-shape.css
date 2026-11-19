@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Icon shapes
+   ========================================================================== */
+
+.icon-shape {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--palette-brand-soft);
+  color: var(--color-text-brand-strong);
+}
+
+.icon-shape svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.icon-shape--sm {
+  width: 2rem;
+  height: 2rem;
+}
+
+.icon-shape--sm svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.icon-shape--lg {
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.icon-shape--lg svg {
+  width: 1.625rem;
+  height: 1.625rem;
+}
+
+.icon-shape--square {
+  border-radius: var(--radius-base);
+}
+
+.icon-shape--accent {
+  background: var(--palette-accent-soft);
+  color: var(--palette-accent-strong);
+}
+
+.icon-shape--success {
+  background: var(--color-success-soft);
+  color: var(--color-success-strong);
+}
+
+.icon-shape--danger {
+  background: var(--color-danger-soft);
+  color: var(--color-danger-strong);
+}
+
+.icon-shape--neutral {
+  background: var(--color-bg-muted);
+  color: var(--color-text-body);
+}

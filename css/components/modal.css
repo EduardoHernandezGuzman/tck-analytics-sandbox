@@ -1,0 +1,104 @@
+/* ==========================================================================
+   Modal accesible
+   ========================================================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-modal);
+  display: grid;
+  place-items: center;
+  padding: var(--space-4);
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+}
+
+.modal__dialog {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 30rem);
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border-radius: var(--radius-base);
+  background: var(--color-bg-surface);
+  box-shadow: var(--shadow-lg);
+  animation: modal-in var(--transition-base) var(--ease-out);
+}
+
+@keyframes modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--color-border-default);
+}
+
+.modal__title {
+  margin: 0;
+  font-size: var(--text-2xl);
+}
+
+.modal__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-base);
+  color: var(--color-text-body);
+}
+
+.modal__close:hover {
+  background: var(--color-bg-muted);
+  color: var(--color-text-heading);
+}
+
+.modal__close svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.modal__body {
+  padding: var(--space-4);
+  color: var(--color-text-body);
+  font-size: var(--text-md);
+  line-height: var(--leading-relaxed);
+}
+
+.modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border-top: 1px solid var(--color-border-default);
+}
+
+.modal--confirm .modal__body {
+  text-align: center;
+}
+
+.modal--confirm .icon-shape {
+  margin-inline: auto;
+  margin-bottom: var(--space-3);
+}

@@ -1,0 +1,115 @@
+/* ==========================================================================
+   Contenedores y secciones
+   ========================================================================== */
+
+.container {
+  width: 100%;
+  max-width: var(--container-max);
+  margin-inline: auto;
+  padding-inline: var(--container-pad);
+}
+
+@media (min-width: 768px) {
+  .container {
+    padding-inline: var(--container-pad-wide);
+  }
+}
+
+.section {
+  padding-block: var(--section-space);
+}
+
+.section--tight {
+  padding-block: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.section--alt {
+  background: var(--color-bg-subtle);
+  border-block: 1px solid var(--color-border-subtle);
+}
+
+.section--surface {
+  background: var(--color-bg-surface);
+}
+
+.section--inverse {
+  background: var(--gradient-inverse);
+  color: var(--palette-white);
+}
+
+.section--inverse h2,
+.section--inverse h3,
+.section--inverse strong {
+  color: var(--palette-white);
+}
+
+.section--inverse p {
+  color: #dbe4ff;
+}
+
+.section__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--space-4);
+  margin-bottom: var(--space-6);
+}
+
+.section__head--center {
+  display: block;
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.section__head--center .section-subtitle {
+  margin-inline: auto;
+}
+
+.page-main {
+  min-height: 55vh;
+}
+
+.page-hero {
+  padding-block: clamp(1.75rem, 4vw, 3.5rem);
+}
+
+.page-hero--compact {
+  padding-block: clamp(1.25rem, 3vw, 2.25rem);
+}
+
+.page-hero__grid {
+  display: grid;
+  gap: var(--space-8);
+  align-items: center;
+}
+
+@media (min-width: 1024px) {
+  .page-hero__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  }
+}
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1);
+  margin-bottom: var(--space-4);
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+}
+
+.breadcrumbs a {
+  color: var(--color-text-subtle);
+  text-decoration: none;
+}
+
+.breadcrumbs a:hover {
+  color: var(--color-text-brand);
+}
+
+.breadcrumbs__sep {
+  color: var(--color-border-strong);
+}

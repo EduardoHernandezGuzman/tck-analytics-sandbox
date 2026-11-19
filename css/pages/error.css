@@ -1,0 +1,53 @@
+/* ==========================================================================
+   404
+   ========================================================================== */
+
+.error-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-block: clamp(3rem, 8vw, 6rem);
+  background:
+    radial-gradient(circle at 30% 20%, color-mix(in srgb, var(--palette-brand) 12%, transparent), transparent 40%),
+    var(--color-bg-subtle);
+}
+
+.error {
+  max-width: 34rem;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.error__code {
+  display: block;
+  color: var(--color-text-brand);
+  font-size: clamp(4rem, 12vw, 7rem);
+  font-weight: var(--weight-bold);
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.error h1 {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.error p {
+  margin-inline: auto;
+  color: var(--color-text-body);
+  font-size: var(--text-lg);
+}
+
+.error__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: var(--space-5);
+}
+
+.error__links {
+  margin-top: var(--space-5);
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+}

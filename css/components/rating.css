@@ -1,0 +1,33 @@
+/* ==========================================================================
+   Valoraciones
+   ========================================================================== */
+
+.rating {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.rating__stars {
+  display: inline-flex;
+  gap: 0.0625rem;
+  color: var(--palette-accent);
+}
+
+.rating__stars svg {
+  width: 0.8125rem;
+  height: 0.8125rem;
+  fill: currentcolor;
+  stroke: none;
+}
+
+.rating__value {
+  color: var(--color-text-heading);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-semibold);
+}
+
+.rating__count {
+  color: var(--color-text-subtle);
+  font-size: var(--text-sm);
+}

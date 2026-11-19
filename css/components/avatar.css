@@ -1,0 +1,89 @@
+/* ==========================================================================
+   Avatares (iniciales, sin imágenes externas)
+   ========================================================================== */
+
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  border-radius: var(--radius-full);
+  background: var(--palette-brand-soft);
+  color: var(--color-text-brand-strong);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-bold);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.avatar--sm {
+  width: 1.75rem;
+  height: 1.75rem;
+  font-size: var(--text-xs);
+}
+
+.avatar--lg {
+  width: 3rem;
+  height: 3rem;
+  font-size: var(--text-md);
+}
+
+.avatar--xl {
+  width: 4rem;
+  height: 4rem;
+  font-size: var(--text-2xl);
+}
+
+.avatar--accent {
+  background: var(--palette-accent-soft);
+  color: var(--palette-accent-strong);
+}
+
+.avatar--teal {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.avatar--sky {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.avatar--pink {
+  background: #fce7f3;
+  color: #be185d;
+}
+
+:root[data-theme="dark"] .avatar--teal {
+  background: #042f2e;
+  color: #5eead4;
+}
+
+:root[data-theme="dark"] .avatar--sky {
+  background: #082f49;
+  color: #7dd3fc;
+}
+
+:root[data-theme="dark"] .avatar--pink {
+  background: #500724;
+  color: #f9a8d4;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .avatar--teal {
+    background: #042f2e;
+    color: #5eead4;
+  }
+
+  :root:not([data-theme="light"]) .avatar--sky {
+    background: #082f49;
+    color: #7dd3fc;
+  }
+
+  :root:not([data-theme="light"]) .avatar--pink {
+    background: #500724;
+    color: #f9a8d4;
+  }
+}
