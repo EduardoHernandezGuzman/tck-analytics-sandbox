@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logoTitle">
+  <title id="logoTitle">Cursos TCK</title>
+  <defs>
+    <linearGradient id="tckLogoBg" x1="8" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#6366F1"/>
+      <stop offset="0.55" stop-color="#4F46E5"/>
+      <stop offset="1" stop-color="#3730A3"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="url(#tckLogoBg)"/>
+  <path d="M12 25 32 16l20 9-20 9-20-9Z" fill="#FFFFFF"/>
+  <path d="M20 30.5V38c0 3.6 5.4 6 12 6s12-2.4 12-6v-7.5l-12 5.4-12-5.4Z" fill="#E0E7FF"/>
+  <path d="M52 25v10" stroke="#F3A848" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="52" cy="38" r="3" fill="#F3A848"/>
+</svg>

@@ -1,0 +1,23 @@
+# macOS / Windows
+.DS_Store
+Thumbs.db
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+
+# Dependencias y artefactos (el sitio no tiene build)
+node_modules/
+dist/
+coverage/
+*.log
+
+# Editores
+.vscode/
+.idea/
+*.swp
+
+# Playwright / pruebas locales
+test-results/
+playwright-report/
