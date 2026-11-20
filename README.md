@@ -8,7 +8,7 @@ Sitio ficticio de una plataforma de cursos online, creado como **entorno de prá
 - Flujos completos de **exploración, lead, registro, carrito y compra simulada**.
 - `dataLayer` con eventos y parámetros documentados en [`docs/DATALAYER.md`](docs/DATALAYER.md).
 - Panel de debug propio que funciona **sin GTM**: `?debug=1`.
-- Sin configuración de GTM, GA4 ni Ads. Sin banner de cookies ni Consent Mode.
+- GTM preparado con un loader único en `js/gtm.js`; sin ID configurado y sin peticiones a Google. Sin GA4/Ads, banner de cookies ni Consent Mode.
 
 ## Stack y restricciones
 
@@ -61,6 +61,7 @@ La raíz del repositorio **es la raíz del sitio**. Se ha evitado una carpeta `c
 │   └── pages/                     # estilos por vista
 └── js/
     ├── main.js                    # bootstrap: debug, page_data, header/footer
+    ├── gtm.js                     # punto único de carga futura de GTM
     ├── config/                    # site.config.js y events.schema.js
     ├── analytics/                 # dataLayer, tracker, declarativa, atribución, userData, debug
     ├── data/courses.js            # única fuente de datos del catálogo
@@ -74,6 +75,7 @@ La raíz del repositorio **es la raíz del sitio**. Se ha evitado una carpeta `c
 
 Todos tienen una responsabilidad concreta:
 
+- `js/gtm.js`: loader clásico y único para el futuro contenedor de GTM. Con `GTM_ID` vacío no hace nada ni genera peticiones.
 - `js/analytics/ecommerce.js`: conversión de cursos y carrito a items GA4.
 - `js/services/conversions.js`: persistencia temporal de leads, registros y pedidos + flags anti-duplicado.
 - `js/services/catalog.js`: filtrado, ordenación y conteos puros del catálogo.
@@ -137,14 +139,17 @@ La primera atribución se guarda en `sessionStorage` y viaja con `generate_lead`
 
 ## Integración con GTM
 
-La web está preparada para pegar un contenedor de GTM, pero **no incluye ninguna configuración**:
+GTM **no está activo**, pero el punto de carga está preparado en un único archivo: `js/gtm.js`.
 
-- `window.dataLayer = window.dataLayer || []` se inicializa inline en el `<head>` antes de cualquier otro script.
-- Cada página incluye dos marcadores listos para pegar:
-  - `<!-- GTM: PEGAR SNIPPET DEL <head> AQUÍ -->`
-  - `<!-- GTM: PEGAR SNIPPET <noscript> AQUÍ -->`
-- No hay `GTM_ID`, inyección dinámica, tags, triggers ni variables.
-- No hay banner de cookies, Consent Mode ni bloqueos por consentimiento. La web no interfiere con un futuro banner de terceros.
+- `window.dataLayer = window.dataLayer || []` sigue inicializándose inline en el `<head>` antes de cualquier otro script.
+- Cada página incluye una única referencia local, justo después de esa inicialización:
+  ```html
+  <script src="js/gtm.js"></script>
+  ```
+- Todo el futuro snippet/ID de GTM vive solo en `js/gtm.js`. Mientras `GTM_ID` esté vacío no se hace ninguna petición a `googletagmanager.com`.
+- Para activar GTM más adelante: rellena `GTM_ID` en `js/gtm.js`. No hay que volver a tocar los HTML.
+- El fallback `<noscript>` oficial no se puede centralizar desde un archivo externo. Se omite intencionadamente porque esta demo necesita JavaScript; si se quisiera, habría que repetirlo en cada página o pasar a un build con plantillas.
+- No hay tags, triggers, variables, banner de cookies ni Consent Mode.
 
 La especificación completa de eventos está en [`docs/DATALAYER.md`](docs/DATALAYER.md).
 
@@ -229,13 +234,14 @@ chore: add Pages workflow and project configuration
 - Mobile: menú accesible, filtros desplegables y panel colapsado.
 - Tema oscuro persistente y reset de demo sin borrar preferencias.
 - Sin avisos de validación del esquema en los flujos principales.
+- Con `GTM_ID` vacío no se realiza ninguna petición a `googletagmanager.com`; el loader se carga localmente y no altera el dataLayer.
 
 ## Limitaciones
 
 - No hay backend, autenticación real, pagos ni envíos de email.
 - Los datos de usuario y pedidos viven en el navegador y se pierden al borrar el almacenamiento.
 - El sitio está marcado `noindex, nofollow` y no debe usarse como web real.
-- La configuración de GTM, GA4 y Ads queda fuera del alcance de este repositorio.
+- La configuración de tags/triggers de GTM, GA4 y Ads queda fuera del alcance de este repositorio; el loader está preparado en `js/gtm.js`.
 
 ## Créditos
 
