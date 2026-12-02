@@ -1,14 +1,7 @@
 /**
- * Carrito: render, cantidades, cupón y eventos ecommerce.
+ * Carrito: render, cantidades y cupón.
  */
 import { SITE } from "../config/site.config.js";
-import { EVENTS } from "../config/events.schema.js";
-import {
-  cartEcommerce,
-  cartItemsToGa4,
-  toGa4Item,
-} from "../analytics/ecommerce.js";
-import { trackEcommerce } from "../analytics/tracker.js";
 import {
   addToCart,
   applyCoupon,
@@ -25,10 +18,6 @@ import { openModal } from "../components/modal.js";
 import { showToast } from "../components/toast.js";
 import { clear, el } from "../utils/dom.js";
 import { formatCurrency } from "../utils/format.js";
-import { waitForMain } from "../utils/boot.js";
-
-await waitForMain();
-
 const itemsContainer = document.getElementById("cart-items");
 const emptyState = document.getElementById("cart-empty");
 const summary = document.getElementById("cart-summary");
@@ -40,14 +29,6 @@ const countLabel = document.getElementById("cart-count-label");
 const couponCodeEl = document.getElementById("cart-coupon-code");
 const couponArea = document.getElementById("coupon-area");
 const clearButton = document.getElementById("cart-clear");
-
-/**
- * @param {Record<string, any>} details
- * @returns {Record<string, any>}
- */
-function ecommerceForCart(details) {
-  return cartEcommerce(details);
-}
 
 /**
  * @param {Record<string, any>} details
@@ -250,70 +231,21 @@ function renderCartItem(details, line) {
       return;
     }
 
-    const item = toGa4Item(course, {
-      quantity: 1,
-      coupon: details.coupon?.code,
-      unitDiscount: line.unitDiscount / Math.max(1, line.quantity),
-    });
-
-    trackEcommerce(EVENTS.ADD_TO_CART, {
-      currency: SITE.currency,
-      value: course.price,
-      items: [item],
-    });
-
     render();
   });
 
   decrease.addEventListener("click", () => {
     if (quantity > 1) {
       updateQuantity(course.id, quantity - 1);
-
-      const item = toGa4Item(course, {
-        quantity: 1,
-        coupon: details.coupon?.code,
-        unitDiscount: line.unitDiscount / Math.max(1, line.quantity),
-      });
-
-      trackEcommerce(EVENTS.REMOVE_FROM_CART, {
-        currency: SITE.currency,
-        value: course.price,
-        items: [item],
-      });
     } else {
       removeFromCart(course.id);
-
-      const item = toGa4Item(course, {
-        quantity: 1,
-        coupon: details.coupon?.code,
-        unitDiscount: line.unitDiscount,
-      });
-
-      trackEcommerce(EVENTS.REMOVE_FROM_CART, {
-        currency: SITE.currency,
-        value: course.price,
-        items: [item],
-      });
     }
 
     render();
   });
 
   removeButton.addEventListener("click", () => {
-    const result = removeFromCart(course.id);
-    const removedQuantity = result.removedQuantity || quantity;
-
-    const item = toGa4Item(course, {
-      quantity: removedQuantity,
-      coupon: details.coupon?.code,
-      unitDiscount: line.unitDiscount / Math.max(1, line.quantity),
-    });
-
-    trackEcommerce(EVENTS.REMOVE_FROM_CART, {
-      currency: SITE.currency,
-      value: course.price * removedQuantity,
-      items: [item],
-    });
+    removeFromCart(course.id);
 
     showToast(`${course.name} se quitó del carrito.`, {
       title: "Curso eliminado",
@@ -342,17 +274,12 @@ function renderItems(details) {
 
 /**
  * Vuelve a pintar el carrito.
- * @param {{ trackView?: boolean }} [options]
  */
-function render(options = {}) {
+function render() {
   const details = getCartDetails(COURSES);
 
   renderItems(details);
   renderSummary(details);
-
-  if (options.trackView && !details.isEmpty) {
-    trackEcommerce(EVENTS.VIEW_CART, ecommerceForCart(details));
-  }
 
   return details;
 }
@@ -369,13 +296,6 @@ clearButton?.addEventListener("click", () => {
     tone: "danger",
     iconName: "trash",
     onConfirm: () => {
-      trackEcommerce(EVENTS.REMOVE_FROM_CART, {
-        ...cartEcommerce(details),
-        items: cartItemsToGa4(details.items, {
-          coupon: details.coupon?.code || null,
-        }),
-      });
-
       clearCart();
       render();
       showToast("El carrito se ha vaciado.", {
@@ -386,4 +306,4 @@ clearButton?.addEventListener("click", () => {
   });
 });
 
-render({ trackView: true });
+render();

@@ -1,7 +1,6 @@
 /**
- * Persistencia temporal de conversiones y protección contra duplicados.
- * Los datos viven en sessionStorage: una recarga no duplica; cerrar la
- * pestaña inicia una sesión limpia.
+ * Persistencia temporal de leads, registros y pedidos.
+ * Los datos viven en sessionStorage y se usan para renderizar gracias.html.
  */
 import { STORAGE_KEYS } from "../config/site.config.js";
 import { getSession, setSession } from "./storage.js";
@@ -83,21 +82,4 @@ export function getOrder(id = null) {
   const transactionId = id || getSession("tck:last-order", null);
   if (!transactionId) return null;
   return getSession(keyFor("order", transactionId), null);
-}
-
-/**
- * @param {"lead"|"signup"|"purchase"} type
- * @param {string} id
- * @returns {boolean}
- */
-export function hasConversionFired(type, id) {
-  return getSession(`${STORAGE_KEYS.conversionPrefix}${type}:${id}`, false) === true;
-}
-
-/**
- * @param {"lead"|"signup"|"purchase"} type
- * @param {string} id
- */
-export function markConversionFired(type, id) {
-  setSession(`${STORAGE_KEYS.conversionPrefix}${type}:${id}`, true);
 }

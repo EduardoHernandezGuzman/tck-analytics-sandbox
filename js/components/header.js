@@ -1,10 +1,8 @@
 /**
  * Header sticky renderizado desde JS para no duplicar HTML.
  */
-import { EVENTS } from "../config/events.schema.js";
 import { getCartCount, refreshCart } from "../services/cart.js";
 import { getCurrentUser, logout } from "../services/session.js";
-import { trackLogout } from "../analytics/tracker.js";
 import { el, clear } from "../utils/dom.js";
 import { icon } from "./icons.js";
 import { showToast } from "./toast.js";
@@ -27,23 +25,17 @@ function navAttrs(file) {
 /**
  * @param {string} label
  * @param {string} href
- * @param {string} location
  * @param {string} [extraClass]
  * @returns {HTMLElement}
  */
-function navLink(label, href, location, extraClass = "") {
-  const attrs = {
-    href,
-    "data-track": EVENTS.MENU_CLICK,
-    "data-track-link-text": label,
-    "data-track-menu-location": location,
-    ...navAttrs(href.split("?")[0]),
-  };
-
+function navLink(label, href, extraClass = "") {
   return el("a", {
     class: `header__nav-link ${extraClass}`.trim(),
     text: label,
-    attrs,
+    attrs: {
+      href,
+      ...navAttrs(href.split("?")[0]),
+    },
   });
 }
 
@@ -61,12 +53,12 @@ function buildNav() {
       },
     },
     [
-      navLink("Inicio", "index.html", "header_primary"),
-      navLink("Cursos", "cursos.html", "header_primary"),
-      navLink("Cómo funciona", "index.html#como-funciona", "header_primary"),
-      navLink("Contacto", "solicitar-informacion.html", "header_primary"),
+      navLink("Inicio", "index.html"),
+      navLink("Cursos", "cursos.html"),
+      navLink("Cómo funciona", "index.html#como-funciona"),
+      navLink("Contacto", "solicitar-informacion.html"),
       el("div", { class: "header__nav-divider header__nav-mobile" }),
-      navLink("Solicitar información", "solicitar-informacion.html", "header_mobile", "header__nav-mobile"),
+      navLink("Solicitar información", "solicitar-informacion.html", "header__nav-mobile"),
     ],
   );
 }
@@ -96,9 +88,6 @@ function buildCartLink() {
     attrs: {
       href: "carrito.html",
       "aria-label": "Ver carrito",
-      "data-track": EVENTS.MENU_CLICK,
-      "data-track-link-text": "Carrito",
-      "data-track-menu-location": "header_actions",
     },
     html: `${icon("cart", { size: 20 })}<span class="header__cart-count" data-cart-count hidden></span>`,
   });
@@ -129,9 +118,6 @@ function renderAccount(container) {
         text: "Entrar",
         attrs: {
           href: "login.html",
-          "data-track": EVENTS.MENU_CLICK,
-          "data-track-link-text": "Entrar",
-          "data-track-menu-location": "header_account",
         },
       }),
       el("a", {
@@ -139,9 +125,6 @@ function renderAccount(container) {
         text: "Crear cuenta",
         attrs: {
           href: "registro.html",
-          "data-track": EVENTS.MENU_CLICK,
-          "data-track-link-text": "Crear cuenta",
-          "data-track-menu-location": "header_account",
         },
       }),
     );
@@ -156,7 +139,6 @@ function renderAccount(container) {
 
   logoutButton.addEventListener("click", () => {
     logout();
-    trackLogout();
     showToast("Has cerrado la sesión de demostración.", {
       title: "Sesión cerrada",
       type: "info",
@@ -206,9 +188,6 @@ function buildHeader() {
       attrs: {
         href: "index.html",
         "aria-label": "Cursos TCK, inicio",
-        "data-track": EVENTS.MENU_CLICK,
-        "data-track-link-text": "Inicio",
-        "data-track-menu-location": "header_brand",
       },
     },
     [
@@ -230,9 +209,6 @@ function buildHeader() {
     attrs: {
       href: "login.html",
       "aria-label": user ? "Mi cuenta" : "Iniciar sesión",
-      "data-track": EVENTS.MENU_CLICK,
-      "data-track-link-text": user ? "Mi cuenta" : "Iniciar sesión",
-      "data-track-menu-location": "header_actions",
     },
     html: icon("user", { size: 20 }),
   });

@@ -1,18 +1,6 @@
 /**
- * Formulario de lead: validación, atribución y creación del lead pendiente.
- * generate_lead se publica en gracias.html para evitar duplicados.
+ * Formulario de lead: validación y creación del lead pendiente.
  */
-import { SITE } from "../config/site.config.js";
-import {
-  fillAttributionFields,
-  getAttributionForPush,
-} from "../analytics/attribution.js";
-import {
-  estimateLeadValue,
-  trackFormError,
-  trackFormStart,
-  trackFormSubmit,
-} from "../analytics/tracker.js";
 import { COURSES, getCourseBySlug } from "../data/courses.js";
 import { saveLead } from "../services/conversions.js";
 import { getCurrentUser } from "../services/session.js";
@@ -26,23 +14,12 @@ import {
 import { businessId } from "../utils/id.js";
 import { buildUrl, getParam } from "../utils/url.js";
 import { el } from "../utils/dom.js";
-import { waitForMain } from "../utils/boot.js";
-
-await waitForMain();
-
 const form = document.getElementById("lead-form");
 
 if (form instanceof HTMLFormElement) {
-  const meta = {
-    formId: "lead_form",
-    formName: "Solicitud de información",
-    formType: "lead",
-  };
-
   const courseSelect = form.elements.namedItem("course");
   const submitButton = form.querySelector('button[type="submit"]');
   const user = getCurrentUser();
-  let startTracked = false;
 
   if (courseSelect instanceof HTMLSelectElement) {
     courseSelect.replaceChildren();
@@ -90,18 +67,7 @@ if (form instanceof HTMLFormElement) {
     }
   }
 
-  fillAttributionFields(form);
   bindErrorClearing(form);
-
-  form.addEventListener(
-    "focusin",
-    () => {
-      if (startTracked) return;
-      startTracked = true;
-      trackFormStart(meta);
-    },
-    { once: true },
-  );
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -112,9 +78,6 @@ if (form instanceof HTMLFormElement) {
     if (errors.length > 0) {
       renderErrorSummary(form, errors);
       focusFirstError(errors);
-      errors.forEach((error) => {
-        trackFormError(meta, error.field, error.type);
-      });
       return;
     }
 
@@ -129,8 +92,6 @@ if (form instanceof HTMLFormElement) {
       }
       return;
     }
-
-    trackFormSubmit(meta);
 
     if (submitButton instanceof HTMLButtonElement) {
       submitButton.disabled = true;
@@ -147,8 +108,6 @@ if (form instanceof HTMLFormElement) {
       course_name: course.name,
       course_area: course.area,
       course_slug: course.slug,
-      value: estimateLeadValue(course),
-      currency: SITE.currency,
       user: {
         email: email instanceof HTMLInputElement ? email.value.trim() : "",
         phone: phone instanceof HTMLInputElement ? phone.value.trim() : "",
@@ -157,7 +116,6 @@ if (form instanceof HTMLFormElement) {
       },
       marketing_consent: marketing instanceof HTMLInputElement ? marketing.checked : false,
       country: country instanceof HTMLSelectElement ? country.value : "",
-      attribution: getAttributionForPush(),
       created_at: new Date().toISOString(),
     };
 

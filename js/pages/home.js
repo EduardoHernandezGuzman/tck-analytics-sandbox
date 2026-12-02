@@ -1,20 +1,11 @@
 /**
- * Home: categorías, cursos destacados y promociones.
+ * Home: categorías y cursos destacados.
  */
 import { COURSES, getFeaturedCourses } from "../data/courses.js";
-import { EVENTS } from "../config/events.schema.js";
-import { listEcommerce } from "../analytics/ecommerce.js";
-import { trackEcommerce, trackPromotion } from "../analytics/tracker.js";
 import { getAreas } from "../services/catalog.js";
-import { buildListItems, renderCourseCards } from "../components/courseCard.js";
+import { renderCourseCards } from "../components/courseCard.js";
 import { icon } from "../components/icons.js";
 import { $, el } from "../utils/dom.js";
-import { waitForMain } from "../utils/boot.js";
-
-await waitForMain();
-
-const FEATURED_LIST_ID = "home_featured";
-const FEATURED_LIST_NAME = "Cursos destacados";
 
 /**
  * Renderiza las tarjetas de área.
@@ -31,13 +22,7 @@ function renderCategories() {
         "a",
         {
           class: "category-card",
-          attrs: {
-            href: `cursos.html?area=${area.value}`,
-            "data-track": EVENTS.CTA_CLICK,
-            "data-track-cta-text": area.label,
-            "data-track-cta-location": "home_categories",
-            "data-track-cta-type": "category",
-          },
+          attrs: { href: `cursos.html?area=${area.value}` },
         },
         [
           el("span", {
@@ -58,92 +43,14 @@ function renderCategories() {
 }
 
 /**
- * Renderiza los cursos destacados y publica view_item_list.
+ * Renderiza los cursos destacados.
  */
 function renderFeatured() {
   const container = $("#home-featured");
   if (!container) return;
 
-  const featured = getFeaturedCourses(4);
-
-  renderCourseCards(container, featured, {
-    listId: FEATURED_LIST_ID,
-    listName: FEATURED_LIST_NAME,
-  });
-
-  const items = buildListItems(featured, FEATURED_LIST_ID, FEATURED_LIST_NAME);
-  trackEcommerce(
-    EVENTS.VIEW_ITEM_LIST,
-    listEcommerce(items, FEATURED_LIST_ID, FEATURED_LIST_NAME),
-  );
-}
-
-/**
- * @param {HTMLElement} element
- * @returns {Record<string, string>}
- */
-function promotionData(element) {
-  return {
-    promotionId: element.dataset.promotionId || "",
-    promotionName: element.dataset.promotionName || "",
-    creativeName: element.dataset.promotionCreative || "",
-    locationId: element.dataset.promotionLocation || "",
-  };
-}
-
-/**
- * view_promotion cuando el banner entra en viewport.
- */
-function initPromotionViews() {
-  const promotions = Array.from(document.querySelectorAll("[data-promotion-id]"));
-  if (promotions.length === 0) return;
-
-  const seen = new Set();
-
-  /**
-   * @param {Element} element
-   */
-  const fire = (element) => {
-    if (!(element instanceof HTMLElement) || seen.has(element)) return;
-    seen.add(element);
-    trackPromotion(EVENTS.VIEW_PROMOTION, promotionData(element));
-  };
-
-  if (!("IntersectionObserver" in window)) {
-    promotions.forEach(fire);
-    return;
-  }
-
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          fire(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.5 },
-  );
-
-  promotions.forEach((promotion) => observer.observe(promotion));
-}
-
-/**
- * select_promotion al hacer clic en el CTA del banner.
- */
-function initPromotionSelection() {
-  document.querySelectorAll("[data-promo-link]").forEach((link) => {
-    link.addEventListener("click", () => {
-      const banner = link.closest("[data-promotion-id]");
-      if (banner instanceof HTMLElement) {
-        trackPromotion(EVENTS.SELECT_PROMOTION, promotionData(banner));
-      }
-    });
-  });
+  renderCourseCards(container, getFeaturedCourses(4));
 }
 
 renderCategories();
 renderFeatured();
-initPromotionViews();
-initPromotionSelection();

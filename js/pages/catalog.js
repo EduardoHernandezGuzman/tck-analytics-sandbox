@@ -1,5 +1,5 @@
 /**
- * Catálogo: búsqueda, filtros, ordenación y eventos de analítica.
+ * Catálogo: búsqueda, filtros y ordenación.
  */
 import {
   AREAS,
@@ -12,27 +12,10 @@ import {
   countFilterValues,
   filterCourses,
 } from "../services/catalog.js";
-import { listEcommerce } from "../analytics/ecommerce.js";
-import { EVENTS } from "../config/events.schema.js";
-import {
-  trackEcommerce,
-  trackFilter,
-  trackSearch,
-} from "../analytics/tracker.js";
-import {
-  buildListItems,
-  renderCourseCards,
-} from "../components/courseCard.js";
+import { renderCourseCards } from "../components/courseCard.js";
 import { icon } from "../components/icons.js";
 import { $, clear, debounce, el } from "../utils/dom.js";
 import { getParam, replaceQuery } from "../utils/url.js";
-import { waitForMain } from "../utils/boot.js";
-
-await waitForMain();
-
-const LIST_ID = "catalog_results";
-const LIST_NAME = "Catálogo de cursos";
-
 const state = {
   query: (getParam("q") || "").trim(),
   area: getParam("area") || "all",
@@ -55,8 +38,6 @@ const validSorts = new Set(["featured", "price-asc", "price-desc", "rating", "du
 if (!validAreas.has(state.area)) state.area = "all";
 if (!validPrices.has(state.price)) state.price = "all";
 if (!validSorts.has(state.sort)) state.sort = "featured";
-
-let lastTrackedSearch = { term: "", at: 0 };
 
 const filtersPanel = $("#catalog-filters");
 const filterToggle = $("#filter-toggle");
@@ -201,41 +182,6 @@ function renderFilterOptions() {
 }
 
 /**
- * @returns {string}
- */
-function modalityEventValue() {
-  return state.modalities.length ? state.modalities.join(",") : "all";
-}
-
-/**
- * @returns {string}
- */
-function levelEventValue() {
-  return state.levels.length ? state.levels.join(",") : "all";
-}
-
-/**
- * @param {string} type
- * @returns {string}
- */
-function filterValueFor(type) {
-  switch (type) {
-    case "area":
-      return state.area;
-    case "modality":
-      return modalityEventValue();
-    case "level":
-      return levelEventValue();
-    case "price":
-      return state.price;
-    case "sort":
-      return state.sort;
-    default:
-      return "all";
-  }
-}
-
-/**
  * Sincroniza el estado con la URL sin recargar.
  */
 function syncUrl() {
@@ -305,31 +251,13 @@ function renderActiveFilters() {
 }
 
 /**
- * Publica view_item_list con el resultado actual.
- * @param {Record<string, any>[]} filtered
+ * Aplica filtros y renderiza el resultado.
  */
-function trackViewItemList(filtered) {
-  if (filtered.length === 0) return;
-
-  const items = buildListItems(filtered, LIST_ID, LIST_NAME);
-  trackEcommerce(
-    EVENTS.VIEW_ITEM_LIST,
-    listEcommerce(items, LIST_ID, LIST_NAME),
-  );
-}
-
-/**
- * Aplica filtros, renderiza y publica eventos.
- * @param {{ filterType?: string, filterValue?: string } | null} [filterEvent]
- */
-function applyFilters(filterEvent = null) {
+function applyFilters() {
   const filtered = filterCourses(COURSES, state);
 
   if (grid) {
-    renderCourseCards(grid, filtered, {
-      listId: LIST_ID,
-      listName: LIST_NAME,
-    });
+    renderCourseCards(grid, filtered);
   }
 
   if (countLabel) {
@@ -343,12 +271,6 @@ function applyFilters(filterEvent = null) {
   if (loading) loading.hidden = true;
 
   renderActiveFilters();
-
-  if (filterEvent) {
-    trackFilter(filterEvent.filterType, filterEvent.filterValue, filtered.length);
-  }
-
-  trackViewItemList(filtered);
 }
 
 /**
@@ -358,7 +280,6 @@ function applyFilters(filterEvent = null) {
 function removeFilter(type, value) {
   if (type === "query") {
     state.query = "";
-    lastTrackedSearch = { term: "", at: 0 };
     if (searchInput) searchInput.value = "";
   }
 
@@ -375,7 +296,7 @@ function removeFilter(type, value) {
 
   syncUrl();
   renderFilterOptions();
-  applyFilters({ filterType: type, filterValue: filterValueFor(type) });
+  applyFilters();
 }
 
 /**
@@ -403,40 +324,15 @@ function handleFilterChange(event) {
   }
 
   syncUrl();
-  applyFilters({
-    filterType: target.name,
-    filterValue: filterValueFor(target.name),
-  });
-}
-
-/**
- * @param {string} term
- * @param {number} count
- */
-function emitSearch(term, count) {
-  const now = Date.now();
-  if (!term) return;
-  if (lastTrackedSearch.term === term && now - lastTrackedSearch.at < 1500) return;
-
-  lastTrackedSearch = { term, at: now };
-  trackSearch(term, count);
+  applyFilters();
 }
 
 /**
  * Ejecuta la búsqueda actual.
- * @param {{ track?: boolean }} [options]
  */
-function applySearch(options = {}) {
-  const { track = true } = options;
-  const term = (searchInput?.value || "").trim();
-  state.query = term;
+function applySearch() {
+  state.query = (searchInput?.value || "").trim();
   syncUrl();
-
-  if (track && term) {
-    const count = filterCourses(COURSES, state).length;
-    emitSearch(term, count);
-  }
-
   applyFilters();
 }
 
@@ -458,9 +354,8 @@ function setFiltersOpen(open) {
 
 /**
  * Limpia todos los filtros.
- * @param {boolean} track
  */
-function resetFilters(track = true) {
+function resetFilters() {
   state.query = "";
   state.area = "all";
   state.modalities = [];
@@ -470,11 +365,9 @@ function resetFilters(track = true) {
 
   if (searchInput) searchInput.value = "";
   if (sortSelect) sortSelect.value = "featured";
-  lastTrackedSearch = { term: "", at: 0 };
-
   syncUrl();
   renderFilterOptions();
-  applyFilters(track ? { filterType: "clear_all", filterValue: "all" } : null);
+  applyFilters();
 }
 
 /**
@@ -492,19 +385,19 @@ function init() {
   sortSelect?.addEventListener("change", () => {
     state.sort = sortSelect.value;
     syncUrl();
-    applyFilters({ filterType: "sort", filterValue: state.sort });
+    applyFilters();
   });
 
   searchForm?.addEventListener("submit", (event) => {
     event.preventDefault();
-    applySearch({ track: true });
+    applySearch();
   });
 
-  const debouncedSearch = debounce(() => applySearch({ track: true }), 350);
+  const debouncedSearch = debounce(applySearch, 350);
   searchInput?.addEventListener("input", debouncedSearch);
 
-  $("#clear-filters")?.addEventListener("click", () => resetFilters(true));
-  $("#empty-reset")?.addEventListener("click", () => resetFilters(true));
+  $("#clear-filters")?.addEventListener("click", () => resetFilters());
+  $("#empty-reset")?.addEventListener("click", () => resetFilters());
 
   filterToggle?.addEventListener("click", () => {
     const isOpen = filterToggle.getAttribute("aria-expanded") === "true";

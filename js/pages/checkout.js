@@ -1,19 +1,6 @@
 /**
  * Checkout en 3 pasos: datos, pago simulado y confirmación.
- * La conversión purchase se publica en gracias.html.
  */
-import {
-  cartEcommerce,
-  cartItemsToGa4,
-} from "../analytics/ecommerce.js";
-import { EVENTS } from "../config/events.schema.js";
-import {
-  trackEcommerce,
-  trackFormError,
-  trackFormStart,
-  trackFormSubmit,
-} from "../analytics/tracker.js";
-import { getAttributionForPush } from "../analytics/attribution.js";
 import { clearCart, getCartDetails } from "../services/cart.js";
 import { saveOrder } from "../services/conversions.js";
 import { getCurrentUser } from "../services/session.js";
@@ -30,10 +17,6 @@ import {
   renderErrorSummary,
   validateFormFields,
 } from "../utils/validators.js";
-import { waitForMain } from "../utils/boot.js";
-
-await waitForMain();
-
 const COUNTRY_LABELS = {
   ES: "España",
   MX: "México",
@@ -62,28 +45,8 @@ const loginNote = document.getElementById("checkout-login-note");
 const stepper = document.getElementById("checkout-stepper");
 const payButton = document.getElementById("checkout-pay");
 
-const dataMeta = {
-  formId: "checkout_data",
-  formName: "Datos de checkout",
-  formType: "checkout",
-};
-
-const paymentMeta = {
-  formId: "checkout_payment",
-  formName: "Pago del checkout",
-  formType: "checkout",
-};
-
-const reviewMeta = {
-  formId: "checkout_review",
-  formName: "Confirmación de matrícula",
-  formType: "checkout",
-};
-
 let details = getCartDetails(COURSES);
 let processing = false;
-let dataFormStarted = false;
-let paymentFormStarted = false;
 
 /**
  * @param {number} step
@@ -283,10 +246,9 @@ function renderReview() {
 
 /**
  * @param {HTMLFormElement} form
- * @param {{ formId: string, formName: string, formType: string }} meta
  * @returns {boolean}
  */
-function validateAndReport(form, meta) {
+function validateForm(form) {
   clearFormErrors(form);
   const errors = validateFormFields(form);
 
@@ -294,9 +256,6 @@ function validateAndReport(form, meta) {
 
   renderErrorSummary(form, errors);
   focusFirstError(errors);
-  errors.forEach((error) => {
-    trackFormError(meta, error.field, error.type);
-  });
 
   return false;
 }
@@ -368,12 +327,12 @@ function initCardFormatting() {
 function completePurchase() {
   if (processing) return;
 
-  if (dataForm instanceof HTMLFormElement && !validateAndReport(dataForm, dataMeta)) {
+  if (dataForm instanceof HTMLFormElement && !validateForm(dataForm)) {
     setStep(1, { focus: false });
     return;
   }
 
-  if (paymentForm instanceof HTMLFormElement && !validateAndReport(paymentForm, paymentMeta)) {
+  if (paymentForm instanceof HTMLFormElement && !validateForm(paymentForm)) {
     setStep(2, { focus: false });
     return;
   }
@@ -386,7 +345,6 @@ function completePurchase() {
   }
 
   processing = true;
-  trackFormSubmit(reviewMeta);
 
   if (payButton instanceof HTMLButtonElement) {
     payButton.disabled = true;
@@ -411,9 +369,13 @@ function completePurchase() {
       currency: details.currency,
       coupon: details.coupon?.code || null,
       payment_type: paymentType,
-      items: cartItemsToGa4(details.items, {
-        coupon: details.coupon?.code || null,
-      }),
+      items: details.items.map((line) => ({
+        id: line.course.id,
+        name: line.course.name,
+        quantity: line.quantity,
+        price: line.unitPrice,
+        total: line.lineTotal,
+      })),
       user: {
         firstName: customer.firstName,
         lastName: customer.lastName,
@@ -421,7 +383,6 @@ function completePurchase() {
         phone: customer.phone,
       },
       customer,
-      attribution: getAttributionForPush(),
       created_at: new Date().toISOString(),
     };
 
@@ -458,27 +419,14 @@ function init() {
   initCardFormatting();
   setStep(1);
 
-  trackEcommerce(EVENTS.BEGIN_CHECKOUT, cartEcommerce(details));
-
   if (dataForm instanceof HTMLFormElement) {
     bindErrorClearing(dataForm);
-
-    dataForm.addEventListener(
-      "focusin",
-      () => {
-        if (dataFormStarted) return;
-        dataFormStarted = true;
-        trackFormStart(dataMeta);
-      },
-      { once: true },
-    );
 
     dataForm.addEventListener("submit", (event) => {
       event.preventDefault();
 
-      if (!validateAndReport(dataForm, dataMeta)) return;
+      if (!validateForm(dataForm)) return;
 
-      trackFormSubmit(dataMeta);
       setStep(2, { focus: true });
     });
   }
@@ -493,28 +441,10 @@ function init() {
       }
     });
 
-    paymentForm.addEventListener(
-      "focusin",
-      () => {
-        if (paymentFormStarted) return;
-        paymentFormStarted = true;
-        trackFormStart(paymentMeta);
-      },
-      { once: true },
-    );
-
     paymentForm.addEventListener("submit", (event) => {
       event.preventDefault();
 
-      if (!validateAndReport(paymentForm, paymentMeta)) return;
-
-      trackFormSubmit(paymentMeta);
-
-      const paymentType = selectedPaymentType();
-      trackEcommerce(
-        EVENTS.ADD_PAYMENT_INFO,
-        cartEcommerce(details, { paymentType }),
-      );
+      if (!validateForm(paymentForm)) return;
 
       renderReview();
       setStep(3, { focus: true });

@@ -11,8 +11,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>window.dataLayer = window.dataLayer || [];</script>
-  <script src="js/gtm.js"></script>
   <script>
     try {
       var storedTheme = localStorage.getItem('tck:theme');
@@ -21,8 +19,7 @@
   </script>
   <link rel="stylesheet" href="css/main.css">
 </head>
-<body data-page-type="cart" data-page-name="Carrito" data-page-category="ecommerce">
-  <!-- GTM noscript: omitido intencionadamente; esta demo necesita JavaScript. -->
+<body>
 
   <div class="header-placeholder" aria-hidden="true"></div>
 
@@ -41,7 +38,7 @@
             <h1>Carrito</h1>
             <p class="section-subtitle">Revisa tus cursos, ajusta cantidades y aplica el cupón de práctica antes de continuar.</p>
           </div>
-          <a class="link-arrow" href="cursos.html" data-track="cta_click" data-track-cta-text="Seguir explorando" data-track-cta-location="cart_header" data-track-cta-type="link">Seguir explorando</a>
+          <a class="link-arrow" href="cursos.html">Seguir explorando</a>
         </div>
 
         <div class="cart-layout">
@@ -54,10 +51,10 @@
                 <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
               </span>
               <h2 class="empty-state__title">Tu carrito está vacío</h2>
-              <p class="empty-state__text">Explora el catálogo y añade un curso para practicar el flujo de ecommerce completo.</p>
+              <p class="empty-state__text">Explora el catálogo y añade un curso para continuar con tu matrícula.</p>
               <div class="empty-state__actions">
-                <a class="btn btn--primary" href="cursos.html" data-track="cta_click" data-track-cta-text="Explorar cursos" data-track-cta-location="cart_empty" data-track-cta-type="primary">Explorar cursos</a>
-                <a class="btn btn--tertiary" href="solicitar-informacion.html" data-track="cta_click" data-track-cta-text="Solicitar información" data-track-cta-location="cart_empty" data-track-cta-type="secondary">Solicitar información</a>
+                <a class="btn btn--primary" href="cursos.html">Explorar cursos</a>
+                <a class="btn btn--tertiary" href="solicitar-informacion.html">Solicitar información</a>
               </div>
             </div>
           </section>
@@ -81,7 +78,7 @@
 
             <div id="coupon-area"></div>
 
-            <a class="btn btn--primary btn--lg btn--block" href="checkout.html" data-track="cta_click" data-track-cta-text="Finalizar compra" data-track-cta-location="cart_summary" data-track-cta-type="checkout">Finalizar compra</a>
+            <a class="btn btn--primary btn--lg btn--block" href="checkout.html">Finalizar compra</a>
 
             <p class="cart-summary__footnote">Impuestos incluidos. Los precios y pagos son ficticios.</p>
             <p class="cart-summary__secure">

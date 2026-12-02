@@ -1,28 +1,11 @@
 /**
- * Página de gracias: publica generate_lead, sign_up o purchase una sola vez
- * por identificador dentro de la sesión.
+ * Página de gracias: muestra el resumen de lead, registro o compra.
  */
-import {
-  trackLead,
-  trackPurchase,
-  trackSignUp,
-} from "../analytics/tracker.js";
-import { EVENTS } from "../config/events.schema.js";
-import { getCourseById } from "../data/courses.js";
-import {
-  getLead,
-  getOrder,
-  getSignup,
-  hasConversionFired,
-  markConversionFired,
-} from "../services/conversions.js";
+import { getLead, getOrder, getSignup } from "../services/conversions.js";
 import { icon } from "../components/icons.js";
 import { clear, el } from "../utils/dom.js";
 import { formatCurrency, formatDate } from "../utils/format.js";
 import { getParam } from "../utils/url.js";
-import { waitForMain } from "../utils/boot.js";
-
-await waitForMain();
 
 const PAYMENT_LABELS = {
   card: "Tarjeta de crédito (simulada)",
@@ -71,13 +54,7 @@ function render(config) {
     el("a", {
       class: `btn btn--${action.variant}`,
       text: action.label,
-      attrs: {
-        href: action.href,
-        "data-track": EVENTS.CTA_CLICK,
-        "data-track-cta-text": action.label,
-        "data-track-cta-location": "thank_you",
-        "data-track-cta-type": action.variant,
-      },
+      attrs: { href: action.href },
     }),
   );
 
@@ -132,12 +109,6 @@ function render(config) {
       class: "thanks__fineprint",
       text: "Sitio ficticio con fines de demostración técnica. No se ha enviado ningún email ni se ha realizado ningún cargo.",
     }),
-    el("p", { class: "thanks__demo" }, [
-      el("span", { html: iconMarkup("info") }),
-      el("span", {
-        text: "Los eventos de esta página se publican en el dataLayer. Activa ?debug=1 para verlos.",
-      }),
-    ]),
   );
 }
 
@@ -165,88 +136,30 @@ function renderMissing(message) {
 
 /**
  * @param {Record<string, any>} lead
- * @returns {Promise<void>}
  */
-async function handleLead(lead) {
-  const leadId = String(lead.lead_id);
-  const fired = hasConversionFired("lead", leadId);
-  let status;
-
-  if (!fired) {
-    const course =
-      getCourseById(lead.course_id) || {
-        id: lead.course_id,
-        name: lead.course_name,
-        area: lead.course_area,
-      };
-
-    try {
-      const result = await trackLead({
-        leadId,
-        leadType: lead.lead_type || "information_request",
-        course,
-        value: lead.value,
-        user: lead.user || {},
-        marketingConsent: lead.marketing_consent,
-        attribution: lead.attribution,
-      });
-
-      if (result.length > 0) {
-        markConversionFired("lead", leadId);
-        status = {
-          tone: "success",
-          message: "Conversión generate_lead registrada en el dataLayer.",
-        };
-      } else {
-        status = {
-          tone: "warning",
-          message: "No se pudo registrar generate_lead. Revisa la consola.",
-        };
-      }
-    } catch {
-      status = {
-        tone: "warning",
-        message: "No se pudo registrar generate_lead. Revisa la consola.",
-      };
-    }
-  } else {
-    status = {
-      tone: "info",
-      message:
-        "Esta conversión ya se había registrado en esta sesión. No se ha duplicado.",
-    };
-  }
-
+function handleLead(lead) {
   render({
     variant: "lead",
     eyebrow: "Solicitud recibida",
     title: "¡Gracias por tu interés!",
-    lead: "Hemos registrado tu solicitud ficticia. Ahora puedes seguir explorando el catálogo o practicar el flujo de compra.",
+    lead: "Hemos registrado tu solicitud ficticia. Ahora puedes seguir explorando el catálogo.",
     rows: [
       { label: "Curso de interés", value: lead.course_name || "—" },
-      { label: "Referencia del lead", value: leadId },
-      {
-        label: "Email",
-        value: lead.user?.email || "—",
-      },
-      {
-        label: "Valor estimado",
-        value: formatCurrency(lead.value || 0, { decimals: 2 }),
-      },
+      { label: "Referencia del lead", value: String(lead.lead_id) },
+      { label: "Email", value: lead.user?.email || "—" },
     ],
-    status,
     nextSteps: [
       {
         title: "Revisa el plan de estudios",
-        text: "En una demo real recibirías el PDF por email. Aquí puedes descargarlo desde la ficha del curso.",
+        text: "Entra en la ficha del curso y descarga el PDF de demostración.",
       },
       {
         title: "Añade el curso al carrito",
-        text: "Comprueba cómo cambian los eventos de ecommerce al añadir y quitar productos.",
+        text: "Abre la ficha del curso y añádelo a tu matrícula cuando quieras.",
       },
       {
-        title: "Prueba la atribución",
-        text: "Los UTMs y click IDs se guardan en sessionStorage y viajan con la conversión.",
+        title: "Explora más cursos",
+        text: "El catálogo está abierto para que sigas comparando programas.",
       },
     ],
     actions: [
@@ -258,50 +171,8 @@ async function handleLead(lead) {
 
 /**
  * @param {Record<string, any>} signup
- * @returns {Promise<void>}
  */
-async function handleSignup(signup) {
-  const signupId = String(signup.signup_id);
-  const fired = hasConversionFired("signup", signupId);
-  let status;
-
-  if (!fired) {
-    try {
-      const result = await trackSignUp({
-        signupId,
-        method: signup.method || "email",
-        user: signup.user || {},
-        value: signup.value,
-        marketingConsent: signup.marketing_consent,
-        attribution: signup.attribution,
-      });
-
-      if (result.length > 0) {
-        markConversionFired("signup", signupId);
-        status = {
-          tone: "success",
-          message: "Conversión sign_up registrada en el dataLayer.",
-        };
-      } else {
-        status = {
-          tone: "warning",
-          message: "No se pudo registrar sign_up. Revisa la consola.",
-        };
-      }
-    } catch {
-      status = {
-        tone: "warning",
-        message: "No se pudo registrar sign_up. Revisa la consola.",
-      };
-    }
-  } else {
-    status = {
-      tone: "info",
-      message:
-        "Esta conversión ya se había registrado en esta sesión. No se ha duplicado.",
-    };
-  }
-
+function handleSignup(signup) {
   render({
     variant: "signup",
     eyebrow: "Cuenta creada",
@@ -309,14 +180,9 @@ async function handleSignup(signup) {
     lead: "Tu cuenta ficticia está activa en este navegador. Puedes seguir explorando o matricularte en un curso.",
     rows: [
       { label: "Email", value: signup.user?.email || "—" },
-      { label: "Referencia de registro", value: signupId },
+      { label: "Referencia de registro", value: String(signup.signup_id) },
       { label: "Método", value: "Email" },
-      {
-        label: "Valor estimado",
-        value: formatCurrency(signup.value || 0, { decimals: 2 }),
-      },
     ],
-    status,
     nextSteps: [
       {
         title: "Añade tu primer curso",
@@ -324,11 +190,11 @@ async function handleSignup(signup) {
       },
       {
         title: "Solicita información",
-        text: "Prueba el formulario de lead y compara los eventos de captación con los de registro.",
+        text: "Si dudas entre programas, el formulario de contacto sigue disponible.",
       },
       {
-        title: "Activa el modo debug",
-        text: "Añade ?debug=1 a la URL actual y observa los pushes sin configurar GTM.",
+        title: "Inicia sesión cuando quieras",
+        text: "Tu cuenta de demostración te espera en la página de acceso.",
       },
     ],
     actions: [
@@ -340,61 +206,18 @@ async function handleSignup(signup) {
 
 /**
  * @param {Record<string, any>} order
- * @returns {Promise<void>}
  */
-async function handlePurchase(order) {
+function handlePurchase(order) {
   const transactionId = String(order.transaction_id);
-  const fired = hasConversionFired("purchase", transactionId);
-  let status;
-
-  if (!fired) {
-    try {
-      const result = await trackPurchase({
-        transactionId,
-        value: order.value,
-        tax: order.tax,
-        items: order.items,
-        coupon: order.coupon,
-        paymentType: order.payment_type,
-        user: order.user || {},
-        attribution: order.attribution,
-      });
-
-      if (result.length > 0) {
-        markConversionFired("purchase", transactionId);
-        status = {
-          tone: "success",
-          message: "Conversión purchase registrada en el dataLayer.",
-        };
-      } else {
-        status = {
-          tone: "warning",
-          message: "No se pudo registrar purchase. Revisa la consola.",
-        };
-      }
-    } catch {
-      status = {
-        tone: "warning",
-        message: "No se pudo registrar purchase. Revisa la consola.",
-      };
-    }
-  } else {
-    status = {
-      tone: "info",
-      message:
-        "Esta compra ya se había registrado en esta sesión. No se ha duplicado.",
-    };
-  }
-
   const itemNames = Array.isArray(order.items)
-    ? order.items.map((item) => item.item_name).join(", ")
+    ? order.items.map((item) => item.name).join(", ")
     : "—";
 
   render({
     variant: "purchase",
     eyebrow: "Matrícula completada",
     title: "¡Bienvenido a Cursos TCK!",
-    lead: "Tu matrícula ficticia está confirmada. No se ha realizado ningún cargo: este flujo existe para practicar el ecommerce de GA4 y Google Ads.",
+    lead: "Tu matrícula ficticia está confirmada. No se ha realizado ningún cargo: esta demo permite recorrer el flujo de compra de principio a fin.",
     rows: [
       { label: "Referencia", value: transactionId },
       { label: "Cursos", value: itemNames },
@@ -418,19 +241,18 @@ async function handlePurchase(order) {
         }),
       },
     ],
-    status,
     nextSteps: [
       {
         title: "Descarga tu plan de estudios",
-        text: "Entra en la ficha del curso y usa el enlace de descarga para probar file_download.",
+        text: "Entra en la ficha del curso y usa el enlace de descarga.",
       },
       {
-        title: "Comprueba la deduplicación",
-        text: "Recarga esta página: purchase no se volverá a publicar dentro de la misma sesión.",
+        title: "Revisa tu matrícula",
+        text: "Puedes consultar los datos de la operación en este resumen.",
       },
       {
-        title: "Reinicia la demo",
-        text: "El botón del footer borra el carrito, la sesión y los flags para repetir el flujo.",
+        title: "Explora más cursos",
+        text: "El catálogo sigue disponible para ampliar tu formación.",
       },
     ],
     actions: [
@@ -443,11 +265,15 @@ async function handlePurchase(order) {
 /**
  * Punto de entrada de la página.
  */
-async function init() {
+function init() {
   if (!root) return;
 
   const type = getParam("type") || "generic";
-  const id = getParam("id") || getParam("lead_id") || getParam("signup_id") || getParam("transaction_id");
+  const id =
+    getParam("id") ||
+    getParam("lead_id") ||
+    getParam("signup_id") ||
+    getParam("transaction_id");
 
   if (type === "lead") {
     const lead = getLead(id);
@@ -455,7 +281,7 @@ async function init() {
       renderMissing("No encontramos los datos del lead en esta sesión.");
       return;
     }
-    await handleLead(lead);
+    handleLead(lead);
     document.title = "Solicitud recibida · Cursos TCK";
     return;
   }
@@ -466,7 +292,7 @@ async function init() {
       renderMissing("No encontramos los datos del registro en esta sesión.");
       return;
     }
-    await handleSignup(signup);
+    handleSignup(signup);
     document.title = "Cuenta creada · Cursos TCK";
     return;
   }
@@ -477,7 +303,7 @@ async function init() {
       renderMissing("No encontramos los datos de la compra en esta sesión.");
       return;
     }
-    await handlePurchase(order);
+    handlePurchase(order);
     document.title = "Matrícula completada · Cursos TCK";
     return;
   }

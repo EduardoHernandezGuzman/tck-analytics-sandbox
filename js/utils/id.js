@@ -1,5 +1,5 @@
 /**
- * Generación de identificadores únicos para eventos y conversiones.
+ * Generación de identificadores únicos para leads, registros y pedidos.
  * Usa Web Crypto cuando está disponible y cae a Math.random si no.
  */
 
@@ -21,32 +21,6 @@ function randomHex(bytes) {
   }
 
   return Array.from(buffer, (byte) => byte.toString(16).padStart(2, "0")).join("");
-}
-
-/**
- * Devuelve un UUID v4.
- * @returns {string}
- */
-export function uuid() {
-  try {
-    if (globalThis.crypto?.randomUUID) {
-      return globalThis.crypto.randomUUID();
-    }
-  } catch {
-    // Se usa el fallback manual.
-  }
-
-  const hex = randomHex(16).split("");
-  hex[12] = "4";
-  hex[16] = ((parseInt(hex[16], 16) & 0x3) | 0x8).toString(16);
-
-  return [
-    hex.slice(0, 8).join(""),
-    hex.slice(8, 12).join(""),
-    hex.slice(12, 16).join(""),
-    hex.slice(16, 20).join(""),
-    hex.slice(20, 32).join(""),
-  ].join("-");
 }
 
 /**

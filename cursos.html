@@ -11,8 +11,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <script>window.dataLayer = window.dataLayer || [];</script>
-  <script src="js/gtm.js"></script>
   <script>
     try {
       var storedTheme = localStorage.getItem('tck:theme');
@@ -21,8 +19,7 @@
   </script>
   <link rel="stylesheet" href="css/main.css">
 </head>
-<body data-page-type="category" data-page-name="Catálogo de cursos" data-page-category="ecommerce">
-  <!-- GTM noscript: omitido intencionadamente; esta demo necesita JavaScript. -->
+<body>
 
   <div class="header-placeholder" aria-hidden="true"></div>
 
@@ -36,7 +33,7 @@
         </nav>
         <span class="eyebrow">Catálogo completo</span>
         <h1>Encuentra tu próximo curso</h1>
-        <p class="lead">Filtra por área, modalidad, nivel y precio. Cada búsqueda y cada filtro se registra en el dataLayer para que puedas practicar con eventos reales.</p>
+        <p class="lead">Filtra por área, modalidad, nivel y precio para encontrar el curso que mejor encaja con tus objetivos.</p>
       </div>
     </section>
 
@@ -145,7 +142,7 @@
               <p class="empty-state__text">Prueba a quitar algún filtro o busca otra palabra. También puedes volver a empezar.</p>
               <div class="empty-state__actions">
                 <button class="btn btn--primary" id="empty-reset" type="button">Limpiar filtros</button>
-                <a class="btn btn--tertiary" href="solicitar-informacion.html" data-track="cta_click" data-track-cta-text="Solicitar información" data-track-cta-location="catalog_empty" data-track-cta-type="secondary">Solicitar información</a>
+                <a class="btn btn--tertiary" href="solicitar-informacion.html">Solicitar información</a>
               </div>
             </div>
           </div>

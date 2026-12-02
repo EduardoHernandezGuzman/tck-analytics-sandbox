@@ -687,15 +687,6 @@ export function getCourseBySlug(slug) {
 }
 
 /**
- * @param {string} id
- * @returns {Record<string, any>|null}
- */
-export function getCourseById(id) {
-  if (!id) return null;
-  return COURSES.find((course) => course.id === id) || null;
-}
-
-/**
  * @param {number} [limit]
  * @returns {Record<string, any>[]}
  */
