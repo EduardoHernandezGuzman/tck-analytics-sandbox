@@ -10,6 +10,18 @@ Sitio ficticio de una plataforma de cursos online, creado como **entorno de prá
 - Panel de debug propio que funciona **sin GTM**: `?debug=1`.
 - GTM preparado con un loader único en `js/gtm.js`; sin ID configurado y sin peticiones a Google. Sin GA4/Ads, banner de cookies ni Consent Mode.
 
+## Ramas
+
+- **`main`**: la versión limpia, sin `dataLayer`, sin GTM y sin capa de analítica.
+- **`GTM-dataLayer`**: esta rama, con `dataLayer`, panel de debug, atribución, loader de GTM y documentación de eventos.
+
+Para cambiar de versión:
+
+```bash
+git switch main            # web limpia
+git switch GTM-dataLayer   # esta versión con analítica
+```
+
 ## Stack y restricciones
 
 - HTML, CSS y JavaScript vanilla.
