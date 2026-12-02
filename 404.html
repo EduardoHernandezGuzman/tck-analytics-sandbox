@@ -7,6 +7,7 @@
   <title>Página no encontrada · Cursos TCK</title>
   <meta name="description" content="La página que buscas no existe en esta demo de Cursos TCK.">
   <meta name="theme-color" content="#4f46e5">
+  <script>window.dataLayer = window.dataLayer || [];</script>
   <script>
     (function () {
       try {
@@ -20,6 +21,7 @@
       } catch (error) {}
     }());
   </script>
+  <script src="js/gtm.js"></script>
   <script>
     try {
       var storedTheme = localStorage.getItem('tck:theme');
@@ -32,7 +34,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/main.css">
 </head>
-<body>
+<body data-page-type="error_404" data-page-name="Página no encontrada" data-page-category="sistema">
+  <!-- GTM noscript: omitido intencionadamente; esta demo necesita JavaScript. -->
 
   <div class="header-placeholder" aria-hidden="true"></div>
 
@@ -45,8 +48,8 @@
           <h1>Esta página no existe</h1>
           <p>El enlace puede estar mal escrito o la página ha cambiado de sitio. Vuelve al catálogo y sigue explorando.</p>
           <div class="error__actions">
-            <a class="btn btn--primary btn--lg" href="index.html">Volver al inicio</a>
-            <a class="btn btn--tertiary btn--lg" href="cursos.html">Ver catálogo</a>
+            <a class="btn btn--primary btn--lg" href="index.html" data-track="cta_click" data-track-cta-text="Volver al inicio" data-track-cta-location="error_404" data-track-cta-type="primary">Volver al inicio</a>
+            <a class="btn btn--tertiary btn--lg" href="cursos.html" data-track="cta_click" data-track-cta-text="Ver catálogo" data-track-cta-location="error_404" data-track-cta-type="secondary">Ver catálogo</a>
           </div>
           <p class="error__links">¿Buscabas información de un curso? <a href="solicitar-informacion.html">Escríbenos</a>.</p>
         </div>

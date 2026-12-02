@@ -126,7 +126,7 @@ export function setSession(key, value) {
 export function clearDemoStorage() {
   let removed = 0;
   const prefix = SITE.demoStoragePrefix;
-  const preserved = new Set([SITE.themeStorageKey]);
+  const preserved = new Set([SITE.themeStorageKey, SITE.debugStorageKey]);
 
   ["local", "session"].forEach((type) => {
     const store = getStore(type);

@@ -1,6 +1,13 @@
 /**
- * Login simulado y vuelta al checkout.
+ * Login simulado. Publica login/logout y permite volver al checkout.
  */
+import {
+  trackFormError,
+  trackFormStart,
+  trackFormSubmit,
+  trackLogin,
+  trackLogout,
+} from "../analytics/tracker.js";
 import { getCurrentUser, loginWithEmail, logout } from "../services/session.js";
 import {
   bindErrorClearing,
@@ -12,6 +19,10 @@ import {
 import { el, clear } from "../utils/dom.js";
 import { getParam } from "../utils/url.js";
 import { showToast } from "../components/toast.js";
+import { waitForMain } from "../utils/boot.js";
+
+await waitForMain();
+
 const SAFE_REDIRECTS = new Set([
   "index.html",
   "cursos.html",
@@ -46,6 +57,7 @@ function renderSessionPanel() {
 
   logoutButton.addEventListener("click", () => {
     logout();
+    trackLogout();
     renderSessionPanel();
     showToast("Has cerrado la sesión de demostración.", {
       title: "Sesión cerrada",
@@ -67,7 +79,14 @@ function renderSessionPanel() {
 }
 
 if (form instanceof HTMLFormElement) {
+  const meta = {
+    formId: "login_form",
+    formName: "Iniciar sesión",
+    formType: "login",
+  };
+
   const submitButton = form.querySelector('button[type="submit"]');
+  let startTracked = false;
   const user = getCurrentUser();
 
   renderSessionPanel();
@@ -79,6 +98,16 @@ if (form instanceof HTMLFormElement) {
 
   bindErrorClearing(form);
 
+  form.addEventListener(
+    "focusin",
+    () => {
+      if (startTracked) return;
+      startTracked = true;
+      trackFormStart(meta);
+    },
+    { once: true },
+  );
+
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     clearFormErrors(form);
@@ -88,8 +117,13 @@ if (form instanceof HTMLFormElement) {
     if (errors.length > 0) {
       renderErrorSummary(form, errors);
       focusFirstError(errors);
+      errors.forEach((error) => {
+        trackFormError(meta, error.field, error.type);
+      });
       return;
     }
+
+    trackFormSubmit(meta);
 
     if (submitButton instanceof HTMLButtonElement) {
       submitButton.disabled = true;
@@ -99,6 +133,7 @@ if (form instanceof HTMLFormElement) {
     const emailValue = email instanceof HTMLInputElement ? email.value.trim() : "";
 
     loginWithEmail(emailValue);
+    trackLogin("email");
 
     const requested = getParam("next");
     const next = requested && SAFE_REDIRECTS.has(requested) ? requested : "index.html";

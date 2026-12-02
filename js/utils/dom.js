@@ -106,6 +106,28 @@ export function debounce(callback, wait) {
 }
 
 /**
+ * Throttle con requestAnimationFrame.
+ * @template {(...args: unknown[]) => void} T
+ * @param {T} callback
+ * @returns {(...args: Parameters<T>) => void}
+ */
+export function rafThrottle(callback) {
+  let scheduled = false;
+  let lastArgs = [];
+
+  return (...args) => {
+    lastArgs = args;
+    if (scheduled) return;
+    scheduled = true;
+
+    window.requestAnimationFrame(() => {
+      scheduled = false;
+      callback(...lastArgs);
+    });
+  };
+}
+
+/**
  * @returns {boolean}
  */
 export function prefersReducedMotion() {

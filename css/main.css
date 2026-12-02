@@ -27,6 +27,7 @@
 @import url("components/toast.css");
 @import url("components/skeleton.css");
 @import url("components/empty-state.css");
+@import url("components/debug-panel.css");
 
 @import url("pages/home.css");
 @import url("pages/catalog.css");

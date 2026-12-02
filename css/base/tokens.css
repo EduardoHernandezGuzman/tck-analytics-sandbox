@@ -215,6 +215,7 @@
   --z-overlay: 40;
   --z-modal: 50;
   --z-toast: 60;
+  --z-debug: 70;
   --z-skip: 80;
 }
 

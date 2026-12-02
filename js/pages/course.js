@@ -1,14 +1,27 @@
 /**
- * Detalle de curso: render desde datos y acciones de contacto.
+ * Detalle de curso: render desde datos, ecommerce y acciones de contacto.
  */
-import { CONTACT } from "../config/site.config.js";
+import { CONTACT, SITE } from "../config/site.config.js";
+import { EVENTS } from "../config/events.schema.js";
+import {
+  viewItemEcommerce,
+  listEcommerce,
+  toGa4Item,
+} from "../analytics/ecommerce.js";
+import {
+  trackEcommerce,
+  trackFileDownload,
+} from "../analytics/tracker.js";
 import { addToCart } from "../services/cart.js";
 import {
   getCourseBySlug,
   getRelatedCourses,
 } from "../data/courses.js";
 import { initAccordion } from "../components/accordion.js";
-import { renderCourseCards } from "../components/courseCard.js";
+import {
+  buildListItems,
+  renderCourseCards,
+} from "../components/courseCard.js";
 import { courseArt } from "../components/courseArt.js";
 import { icon } from "../components/icons.js";
 import { showToast } from "../components/toast.js";
@@ -19,13 +32,29 @@ import {
   initials,
 } from "../utils/format.js";
 import { getParam } from "../utils/url.js";
+import { waitForMain } from "../utils/boot.js";
+
+await waitForMain();
+
+const RELATED_LIST_ID = "related_courses";
+const RELATED_LIST_NAME = "Cursos relacionados";
+
 /**
  * @param {string} text
  * @param {string} href
+ * @param {string} location
  * @returns {HTMLElement}
  */
-function breadcrumbLink(text, href) {
-  return el("a", { text, attrs: { href } });
+function breadcrumbLink(text, href, location) {
+  return el("a", {
+    text,
+    attrs: {
+      href,
+      "data-track": EVENTS.MENU_CLICK,
+      "data-track-link-text": text,
+      "data-track-menu-location": location,
+    },
+  });
 }
 
 /**
@@ -65,11 +94,15 @@ function buildBreadcrumbs(course) {
 
   clear(nav);
   nav.append(
-    breadcrumbLink("Inicio", "index.html"),
+    breadcrumbLink("Inicio", "index.html", "course_breadcrumbs"),
     el("span", { class: "breadcrumbs__sep", text: "/", attrs: { "aria-hidden": "true" } }),
-    breadcrumbLink("Cursos", "cursos.html"),
+    breadcrumbLink("Cursos", "cursos.html", "course_breadcrumbs"),
     el("span", { class: "breadcrumbs__sep", text: "/", attrs: { "aria-hidden": "true" } }),
-    breadcrumbLink(course.area, `cursos.html?area=${course.areaSlug}`),
+    breadcrumbLink(
+      course.area,
+      `cursos.html?area=${course.areaSlug}`,
+      "course_breadcrumbs",
+    ),
     el("span", { class: "breadcrumbs__sep", text: "/", attrs: { "aria-hidden": "true" } }),
     el("span", { text: course.name, attrs: { "aria-current": "page" } }),
   );
@@ -102,6 +135,10 @@ function buildPurchaseCard(course) {
     class: "btn btn--secondary btn--block",
     attrs: {
       href: `solicitar-informacion.html?course=${encodeURIComponent(course.slug)}`,
+      "data-track": EVENTS.CTA_CLICK,
+      "data-track-cta-text": "Solicitar información",
+      "data-track-cta-location": "course_purchase",
+      "data-track-cta-type": "lead",
     },
     html: `${icon("mail", { size: 18 })}<span>Solicitar información</span>`,
   });
@@ -141,9 +178,25 @@ function buildPurchaseCard(course) {
       return;
     }
 
+    const item = toGa4Item(course, { quantity: 1 });
+    trackEcommerce(EVENTS.ADD_TO_CART, {
+      currency: SITE.currency,
+      value: course.price,
+      items: [item],
+    });
+
     showToast(`${course.name} se añadió a tu carrito.`, {
       title: "Añadido al carrito",
       type: "success",
+    });
+  });
+
+  planLink.addEventListener("click", () => {
+    trackFileDownload({
+      fileName: "plan-de-estudios.pdf",
+      fileExtension: "pdf",
+      linkText: "Plan de estudios (PDF)",
+      courseId: course.id,
     });
   });
 
@@ -321,6 +374,9 @@ function buildAside(course) {
       href: CONTACT.whatsappHref,
       target: "_blank",
       rel: "noopener noreferrer",
+      "data-track": EVENTS.CONTACT_CLICK,
+      "data-track-contact-method": "whatsapp",
+      "data-track-link-text": "WhatsApp",
     },
     html: `${icon("whatsapp", { size: 18 })}<span>WhatsApp</span><span class="contact-link__hint">Respuesta rápida</span>`,
   });
@@ -329,6 +385,9 @@ function buildAside(course) {
     class: "contact-link",
     attrs: {
       href: CONTACT.phoneHref,
+      "data-track": EVENTS.CONTACT_CLICK,
+      "data-track-contact-method": "telefono",
+      "data-track-link-text": "Teléfono",
     },
     html: `${icon("phone", { size: 18 })}<span>Teléfono</span><span class="contact-link__hint">${CONTACT.phoneLabel}</span>`,
   });
@@ -337,6 +396,9 @@ function buildAside(course) {
     class: "contact-link",
     attrs: {
       href: CONTACT.emailHref,
+      "data-track": EVENTS.CONTACT_CLICK,
+      "data-track-contact-method": "email",
+      "data-track-link-text": "Email",
     },
     html: `${icon("mail", { size: 18 })}<span>Email</span><span class="contact-link__hint">24 h laborables</span>`,
   });
@@ -395,12 +457,23 @@ function renderCourse(course) {
   document.title = `${course.name} · Cursos TCK`;
   buildBreadcrumbs(course);
 
+  trackEcommerce(EVENTS.VIEW_ITEM, viewItemEcommerce(course));
+
   const related = getRelatedCourses(course, 3);
   const relatedSection = document.getElementById("course-related");
   const relatedGrid = document.getElementById("related-courses");
 
   if (related.length > 0 && relatedGrid && relatedSection) {
-    renderCourseCards(relatedGrid, related);
+    renderCourseCards(relatedGrid, related, {
+      listId: RELATED_LIST_ID,
+      listName: RELATED_LIST_NAME,
+    });
+
+    const items = buildListItems(related, RELATED_LIST_ID, RELATED_LIST_NAME);
+    trackEcommerce(
+      EVENTS.VIEW_ITEM_LIST,
+      listEcommerce(items, RELATED_LIST_ID, RELATED_LIST_NAME),
+    );
 
     relatedSection.hidden = false;
   }
@@ -417,9 +490,9 @@ function renderNotFound(slug) {
   if (nav) {
     clear(nav);
     nav.append(
-      breadcrumbLink("Inicio", "index.html"),
+      breadcrumbLink("Inicio", "index.html", "course_breadcrumbs"),
       el("span", { class: "breadcrumbs__sep", text: "/", attrs: { "aria-hidden": "true" } }),
-      breadcrumbLink("Cursos", "cursos.html"),
+      breadcrumbLink("Cursos", "cursos.html", "course_breadcrumbs"),
       el("span", { class: "breadcrumbs__sep", text: "/", attrs: { "aria-hidden": "true" } }),
       el("span", { text: "Curso no encontrado", attrs: { "aria-current": "page" } }),
     );
@@ -443,6 +516,10 @@ function renderNotFound(slug) {
             text: "Ir al catálogo",
             attrs: {
               href: "cursos.html",
+              "data-track": EVENTS.CTA_CLICK,
+              "data-track-cta-text": "Ir al catálogo",
+              "data-track-cta-location": "course_not_found",
+              "data-track-cta-type": "primary",
             },
           }),
           el("a", {

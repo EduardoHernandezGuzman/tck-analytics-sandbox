@@ -1,6 +1,10 @@
 /**
  * Tarjeta de curso reutilizable en home, catálogo y relacionados.
  */
+import { SITE } from "../config/site.config.js";
+import { EVENTS } from "../config/events.schema.js";
+import { selectItemEcommerce, toGa4Item } from "../analytics/ecommerce.js";
+import { trackEcommerce } from "../analytics/tracker.js";
 import { addToCart } from "../services/cart.js";
 import { formatCurrency, formatNumber } from "../utils/format.js";
 import { clear, el } from "../utils/dom.js";
@@ -27,11 +31,21 @@ function ratingNode(course) {
 
 /**
  * @param {Record<string, any>} course
- * @param {{ showQuickAdd?: boolean }} [options]
+ * @param {{
+ *   index?: number,
+ *   listId?: string,
+ *   listName?: string,
+ *   showQuickAdd?: boolean
+ * }} [options]
  * @returns {HTMLElement}
  */
 function renderCourseCard(course, options = {}) {
-  const { showQuickAdd = true } = options;
+  const {
+    index = 0,
+    listId = "course_list",
+    listName = "Listado de cursos",
+    showQuickAdd = true,
+  } = options;
 
   const href = `curso.html?slug=${encodeURIComponent(course.slug)}`;
   const badge = course.badge || (course.seats <= 8 ? "Plazas limitadas" : "");
@@ -75,7 +89,10 @@ function renderCourseCard(course, options = {}) {
     [el("span", { html: icon("plus", { size: 14 }) }), "Añadir"],
   );
 
-  const card = el("article", { class: "course-card card" });
+  const card = el("article", {
+    class: "course-card card",
+    attrs: { "data-course-id": course.id },
+  });
 
   card.append(
     mediaLink,
@@ -117,6 +134,19 @@ function renderCourseCard(course, options = {}) {
     ]),
   );
 
+  const trackSelection = () => {
+    const item = toGa4Item(course, { index, listId, listName });
+    trackEcommerce(EVENTS.SELECT_ITEM, selectItemEcommerce(item, listId, listName));
+  };
+
+  card.addEventListener("click", (event) => {
+    const target = event.target;
+    if (!(target instanceof Element)) return;
+    if (target.closest("a")) {
+      trackSelection();
+    }
+  });
+
   quickAdd.addEventListener("click", (event) => {
     event.preventDefault();
     event.stopPropagation();
@@ -131,6 +161,14 @@ function renderCourseCard(course, options = {}) {
       return;
     }
 
+    const item = toGa4Item(course, { index, listId, listName, quantity: 1 });
+
+    trackEcommerce(EVENTS.ADD_TO_CART, {
+      currency: SITE.currency,
+      value: course.price,
+      items: [item],
+    });
+
     showToast(`${course.name} se añadió a tu carrito.`, {
       title: "Añadido al carrito",
       type: "success",
@@ -144,15 +182,38 @@ function renderCourseCard(course, options = {}) {
  * Renderiza un grid de tarjetas.
  * @param {HTMLElement} container
  * @param {Record<string, any>[]} courses
- * @param {{ showQuickAdd?: boolean }} [options]
+ * @param {{ listId?: string, listName?: string, showQuickAdd?: boolean, emptyMessage?: string }} [options]
  */
 export function renderCourseCards(container, courses, options = {}) {
-  const { showQuickAdd = true } = options;
+  const {
+    listId = "course_list",
+    listName = "Listado de cursos",
+    showQuickAdd = true,
+  } = options;
 
   clear(container);
 
-  courses.forEach((course) => {
-    container.append(renderCourseCard(course, { showQuickAdd }));
+  courses.forEach((course, index) => {
+    container.append(
+      renderCourseCard(course, {
+        index,
+        listId,
+        listName,
+        showQuickAdd,
+      }),
+    );
   });
+}
+
+/**
+ * @param {Record<string, any>[]} courses
+ * @param {string} listId
+ * @param {string} listName
+ * @returns {Record<string, any>[]}
+ */
+export function buildListItems(courses, listId, listName) {
+  return courses.map((course, index) =>
+    toGa4Item(course, { index, listId, listName }),
+  );
 }
 

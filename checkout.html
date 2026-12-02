@@ -11,6 +11,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>window.dataLayer = window.dataLayer || [];</script>
+  <script src="js/gtm.js"></script>
   <script>
     try {
       var storedTheme = localStorage.getItem('tck:theme');
@@ -19,7 +21,8 @@
   </script>
   <link rel="stylesheet" href="css/main.css">
 </head>
-<body>
+<body data-page-type="checkout" data-page-name="Checkout" data-page-category="ecommerce">
+  <!-- GTM noscript: omitido intencionadamente; esta demo necesita JavaScript. -->
 
   <div class="header-placeholder" aria-hidden="true"></div>
 
@@ -49,8 +52,8 @@
           <h2 class="empty-state__title">No hay nada que matricular</h2>
           <p class="empty-state__text">Tu carrito está vacío. Añade un curso y vuelve cuando quieras.</p>
           <div class="empty-state__actions">
-            <a class="btn btn--primary" href="cursos.html">Explorar cursos</a>
-            <a class="btn btn--tertiary" href="carrito.html">Volver al carrito</a>
+            <a class="btn btn--primary" href="cursos.html" data-track="cta_click" data-track-cta-text="Explorar cursos" data-track-cta-location="checkout_empty" data-track-cta-type="primary">Explorar cursos</a>
+            <a class="btn btn--tertiary" href="carrito.html" data-track="cta_click" data-track-cta-text="Volver al carrito" data-track-cta-location="checkout_empty" data-track-cta-type="secondary">Volver al carrito</a>
           </div>
         </div>
 
@@ -81,7 +84,7 @@
             <div class="checkout-card">
               <form class="checkout-panel" id="checkout-data-form" data-step-panel="1" novalidate>
                 <h2>Tus datos</h2>
-                <p class="checkout-panel__lead">Usaremos estos datos para completar la matrícula ficticia.</p>
+                <p class="checkout-panel__lead">Usaremos estos datos para la matrícula ficticia y para el evento de compra.</p>
 
                 <div class="form__grid form__grid--2">
                   <div class="field">
@@ -232,7 +235,7 @@
                   <button class="btn btn--primary btn--lg" id="checkout-pay" type="button">Pagar y matricularme</button>
                 </div>
 
-                <p class="text-small text-muted">Al confirmar prepararemos tu pedido ficticio y te llevaremos a la página de gracias. En esta demo no se cobra nada.</p>
+                <p class="text-small text-muted">Al confirmar se publicará el evento <code>purchase</code> en la página de gracias. En esta demo no se cobra nada.</p>
               </div>
 
               <div class="checkout-panel checkout-loading" id="checkout-loading" hidden>

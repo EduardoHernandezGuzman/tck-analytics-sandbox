@@ -38,6 +38,56 @@ export function buildUrl(path, params = {}) {
 }
 
 /**
+ * Devuelve la ruta absoluta de un enlace sin lanzar errores.
+ * @param {string} url
+ * @returns {string}
+ */
+export function absoluteUrl(url) {
+  try {
+    return new URL(url, window.location.href).href;
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * Dominio de un enlace.
+ * @param {string} url
+ * @returns {string}
+ */
+export function getLinkDomain(url) {
+  try {
+    return new URL(url, window.location.href).hostname;
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Determina si un enlace apunta a otro dominio http(s).
+ * @param {string} url
+ * @returns {boolean}
+ */
+export function isExternalUrl(url) {
+  try {
+    const parsed = new URL(url, window.location.href);
+    return /^https?:$/.test(parsed.protocol) && parsed.host !== window.location.host;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Indica si el enlace es un protocolo especial que no debe tratarse como salida.
+ * @param {string} url
+ * @returns {boolean}
+ */
+export function isSpecialProtocol(url) {
+  return /^(mailto:|tel:|sms:|javascript:|#)/i.test(url);
+}
+
+
+/**
  * Añade o actualiza parámetros en la URL actual sin recargar.
  * @param {Record<string, string|null>} params
  */

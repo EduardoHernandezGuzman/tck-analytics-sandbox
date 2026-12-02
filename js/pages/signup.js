@@ -1,6 +1,13 @@
 /**
- * Alta de usuario simulada.
+ * Alta de usuario simulada. sign_up se publica en gracias.html.
  */
+import { SITE } from "../config/site.config.js";
+import { getAttributionForPush } from "../analytics/attribution.js";
+import {
+  trackFormError,
+  trackFormStart,
+  trackFormSubmit,
+} from "../analytics/tracker.js";
 import { saveSignup } from "../services/conversions.js";
 import { createUser } from "../services/session.js";
 import {
@@ -12,12 +19,33 @@ import {
 } from "../utils/validators.js";
 import { businessId } from "../utils/id.js";
 import { buildUrl } from "../utils/url.js";
+import { waitForMain } from "../utils/boot.js";
+
+await waitForMain();
+
 const form = document.getElementById("signup-form");
 
 if (form instanceof HTMLFormElement) {
+  const meta = {
+    formId: "signup_form",
+    formName: "Crear cuenta",
+    formType: "signup",
+  };
+
   const submitButton = form.querySelector('button[type="submit"]');
+  let startTracked = false;
 
   bindErrorClearing(form);
+
+  form.addEventListener(
+    "focusin",
+    () => {
+      if (startTracked) return;
+      startTracked = true;
+      trackFormStart(meta);
+    },
+    { once: true },
+  );
 
   form.addEventListener("submit", (event) => {
     event.preventDefault();
@@ -28,8 +56,13 @@ if (form instanceof HTMLFormElement) {
     if (errors.length > 0) {
       renderErrorSummary(form, errors);
       focusFirstError(errors);
+      errors.forEach((error) => {
+        trackFormError(meta, error.field, error.type);
+      });
       return;
     }
+
+    trackFormSubmit(meta);
 
     if (submitButton instanceof HTMLButtonElement) {
       submitButton.disabled = true;
@@ -54,8 +87,11 @@ if (form instanceof HTMLFormElement) {
     saveSignup({
       signup_id: signupId,
       method: "email",
+      value: SITE.signupValue,
+      currency: SITE.currency,
       user,
       marketing_consent: marketing instanceof HTMLInputElement ? marketing.checked : false,
+      attribution: getAttributionForPush(),
       created_at: new Date().toISOString(),
     });
 

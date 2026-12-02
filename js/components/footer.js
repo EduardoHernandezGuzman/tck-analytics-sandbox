@@ -2,6 +2,7 @@
  * Footer renderizado desde JS. Incluye el aviso de demo y el reset local.
  */
 import { SITE } from "../config/site.config.js";
+import { EVENTS } from "../config/events.schema.js";
 import { clearDemoStorage } from "../services/storage.js";
 import { el } from "../utils/dom.js";
 import { icon } from "./icons.js";
@@ -9,13 +10,19 @@ import { icon } from "./icons.js";
 /**
  * @param {string} label
  * @param {string} href
+ * @param {string} location
  * @returns {HTMLElement}
  */
-function footerLink(label, href) {
+function footerLink(label, href, location) {
   return el("a", {
     class: "footer__link",
     text: label,
-    attrs: { href },
+    attrs: {
+      href,
+      "data-track": EVENTS.MENU_CLICK,
+      "data-track-link-text": label,
+      "data-track-menu-location": location,
+    },
   });
 }
 
@@ -43,6 +50,9 @@ function buildFooter() {
         attrs: {
           href: "index.html",
           "aria-label": "Cursos TCK, inicio",
+          "data-track": EVENTS.MENU_CLICK,
+          "data-track-link-text": "Cursos TCK",
+          "data-track-menu-location": "footer_brand",
         },
       },
       [
@@ -70,7 +80,7 @@ function buildFooter() {
     attrs: {
       type: "button",
       "data-reset-demo": "true",
-      title: "Borra carrito, sesión y datos de la demo",
+      title: "Borra carrito, sesión y flags de la demo",
     },
   });
 
@@ -82,7 +92,8 @@ function buildFooter() {
   const demoColumn = el("div", {}, [
     el("h2", { class: "footer__heading", text: "Entorno de práctica" }),
     el("div", { class: "footer__links" }, [
-      footerLink("Cómo funciona", "index.html#como-funciona"),
+      footerLink("Cómo funciona", "index.html#como-funciona", "footer_practice"),
+      footerLink("Abrir panel de debug", "index.html?debug=1#practica", "footer_practice"),
       el(
         "a",
         {
@@ -102,17 +113,17 @@ function buildFooter() {
   const grid = el("div", { class: "footer__grid" }, [
     brand,
     footerColumn("Explora", [
-      footerLink("Todos los cursos", "cursos.html"),
-      footerLink("Marketing Digital", "cursos.html?area=marketing-digital"),
-      footerLink("Datos & Analítica", "cursos.html?area=datos-analitica"),
-      footerLink("Diseño & UX", "cursos.html?area=diseno-ux"),
-      footerLink("Desarrollo", "cursos.html?area=desarrollo"),
+      footerLink("Todos los cursos", "cursos.html", "footer_explore"),
+      footerLink("Marketing Digital", "cursos.html?area=marketing-digital", "footer_explore"),
+      footerLink("Datos & Analítica", "cursos.html?area=datos-analitica", "footer_explore"),
+      footerLink("Diseño & UX", "cursos.html?area=diseno-ux", "footer_explore"),
+      footerLink("Desarrollo", "cursos.html?area=desarrollo", "footer_explore"),
     ]),
     footerColumn("Plataforma", [
-      footerLink("Solicitar información", "solicitar-informacion.html"),
-      footerLink("Crear cuenta", "registro.html"),
-      footerLink("Iniciar sesión", "login.html"),
-      footerLink("Carrito", "carrito.html"),
+      footerLink("Solicitar información", "solicitar-informacion.html", "footer_platform"),
+      footerLink("Crear cuenta", "registro.html", "footer_platform"),
+      footerLink("Iniciar sesión", "login.html", "footer_platform"),
+      footerLink("Carrito", "carrito.html", "footer_platform"),
     ]),
     demoColumn,
   ]);

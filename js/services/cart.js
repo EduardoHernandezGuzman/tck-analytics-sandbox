@@ -1,5 +1,6 @@
 /**
  * Carrito persistido en localStorage.
+ * No publica eventos: de eso se encargan los módulos de página con tracker.js.
  */
 import { SITE, STORAGE_KEYS } from "../config/site.config.js";
 import { getLocal, setLocal } from "./storage.js";
