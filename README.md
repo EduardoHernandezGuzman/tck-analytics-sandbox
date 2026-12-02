@@ -1,13 +1,13 @@
-# Cursos TCK
+# Cursos TCK — web base
 
-Sitio ficticio de una plataforma de cursos online. Es una demo estática de una escuela de formación con catálogo, fichas de curso, captación de leads, registro, carrito y checkout simulado.
+Sitio ficticio de una plataforma de cursos online. Esta rama contiene la versión base del proyecto: una demo estática completa, sin capa de analítica. La rama `GTM-dataLayer` añade `dataLayer`, panel de debug, atribución y loader de GTM.
 
 > Sitio ficticio con fines de demostración técnica. No hay backend, pagos reales ni datos reales.
 
 ## Ramas
 
-- **`main`**: esta versión limpia, sin `dataLayer`, sin GTM y sin capa de analítica.
-- **`GTM-dataLayer`**: la misma web con la capa de analítica, el panel de debug, la atribución y el loader preparado para GTM. Cuelga de `main`.
+- **`main`**: esta rama, la web base sin `dataLayer`, sin GTM y sin capa de analítica.
+- **`GTM-dataLayer`**: rama de práctica que añade la capa de analítica, el panel de debug, la atribución y el loader preparado para GTM. Cuelga de `main`.
 
 Para cambiar de versión:
 
